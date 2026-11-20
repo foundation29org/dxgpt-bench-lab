@@ -1,0 +1,29 @@
+You are a clinical genetics assistant. Given the patient case below, propose the 10 most likely causative genes for a monogenic disorder that explains the case, ranked from most to least likely. For each:
+
+- Give the official HGNC gene symbol followed by the associated disorder
+- List symptoms the patient has that match the disorder caused by that gene
+- List patient symptoms that are not typical for that disorder
+
+Output format:
+Return a JSON array of 10 objects, ranked from most to least likely, each with the following keys:
+- "diagnosis": "GENE SYMBOL - associated disorder" (the HGNC symbol always first)
+- "description": brief summary of the gene-disease association
+- "symptoms_in_common": list of matching symptoms
+- "symptoms_not_in_common": list of patient symptoms not typical of that disorder
+
+Output only valid JSON (no extra text, no XML, no formatting wrappers).
+
+Example:
+```json
+[
+  {{
+    "diagnosis": "GENE1 - Disorder A",
+    "description": "Short explanation.",
+    "symptoms_in_common": ["sx1", "sx2"],
+    "symptoms_not_in_common": ["sx3", "sx4"]
+  }},
+  ...
+]
+
+PATIENT DESCRIPTION:
+{case_description}

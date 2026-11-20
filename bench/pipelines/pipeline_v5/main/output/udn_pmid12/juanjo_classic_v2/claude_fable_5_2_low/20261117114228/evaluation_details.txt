@@ -1,0 +1,2722 @@
+{
+  "case_id": "UDN_001",
+  "gdx_details": [
+    {
+      "name": "TBX2-related syndromic cardiovascular and skeletal developmental disorder (vertebral anomalies and variable endocrine and T-cell dysfunction)",
+      "details": {
+        "name": "TBX2-related syndromic cardiovascular and skeletal developmental disorder (vertebral anomalies and variable endocrine and T-cell dysfunction)",
+        "normalized_text": "TBX2-related syndromic cardiovascular and skeletal developmental disorder (vertebral anomalies and variable endocrine and T-cell dysfunction)",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "TBX1-related DiGeorge syndrome (TBX1 point mutation/haploinsufficiency without 22q11.2 deletion)",
+      "details": {
+        "normalized_text": "TBX1-related DiGeorge syndrome (TBX1 point mutation/haploinsufficiency without 22q11.2 deletion)",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [
+            "D82.1"
+          ],
+          "snomed": [
+            "767263007"
+          ],
+          "omim": [
+            "188400",
+            "602054"
+          ],
+          "orpha": [
+            "567"
+          ]
+        }
+      }
+    },
+    {
+      "name": "22q11.2 deletion syndrome (DiGeorge/velocardiofacial syndrome)",
+      "details": {
+        "normalized_text": "22q11.2 deletion syndrome (DiGeorge/velocardiofacial syndrome)",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [
+            "Q93.81"
+          ],
+          "snomed": [],
+          "omim": [
+            "192430"
+          ],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "CHARGE syndrome (CHD7-related)",
+      "details": {
+        "normalized_text": "CHARGE syndrome (CHD7-related)",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "47535005"
+          ],
+          "omim": [
+            "214800"
+          ],
+          "orpha": [
+            "138"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chromosome 10p13-p14 deletion (DiGeorge syndrome type 2) / GATA3-related disorder",
+      "details": {
+        "normalized_text": "Chromosome 10p13-p14 deletion (DiGeorge syndrome type 2) / GATA3-related disorder",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "FOXN1 deficiency (nude SCID or FOXN1 haploinsufficiency)",
+      "details": {
+        "normalized_text": "FOXN1 deficiency (nude SCID or FOXN1 haploinsufficiency)",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": null,
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "TBX2-related syndromic cardiovascular and skeletal developmental disorder (vertebral anomalies and variable endocrine and T-cell dysfunction)",
+        "gdx_text": "TBX2-related syndromic cardiovascular and skeletal developmental disorder (vertebral anomalies and variable endocrine and T-cell dysfunction)",
+        "gdx_normalized_text": "TBX2-related syndromic cardiovascular and skeletal developmental disorder (vertebral anomalies and variable endocrine and T-cell dysfunction)",
+        "options": [
+          {
+            "position": 1,
+            "name": "TBX1-related DiGeorge syndrome (TBX1 point mutation/haploinsufficiency without 22q11.2 deletion)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "22q11.2 deletion syndrome (DiGeorge/velocardiofacial syndrome)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "CHARGE syndrome (CHD7-related)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "Chromosome 10p13-p14 deletion (DiGeorge syndrome type 2) / GATA3-related disorder",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "FOXN1 deficiency (nude SCID or FOXN1 haploinsufficiency)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_003",
+  "gdx_details": [
+    {
+      "name": "NACC1-related syndrome with infantile epilepsy, cataracts and profound developmental delay",
+      "details": {
+        "name": "NACC1-related syndrome with infantile epilepsy, cataracts and profound developmental delay",
+        "normalized_text": "NACC1-related syndrome with infantile epilepsy, cataracts and profound developmental delay",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "Lowe syndrome (oculocerebrorenal syndrome)",
+      "details": {
+        "normalized_text": "Lowe syndrome (oculocerebrorenal syndrome)",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [
+            "E72.03"
+          ],
+          "snomed": [
+            "79385002"
+          ],
+          "omim": [
+            "309000"
+          ],
+          "orpha": [
+            "534"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Hypomyelination and congenital cataract (FAM126A-related)",
+      "details": {
+        "normalized_text": "Hypomyelination and congenital cataract (FAM126A-related)",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "702379005"
+          ],
+          "omim": [
+            "610532"
+          ],
+          "orpha": [
+            "85163"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cockayne syndrome type II / cerebro-oculo-facio-skeletal syndrome",
+      "details": {
+        "normalized_text": "Cockayne syndrome type II / cerebro-oculo-facio-skeletal syndrome",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "890434000",
+            "41283003"
+          ],
+          "omim": [
+            "133540"
+          ],
+          "orpha": [
+            "90322",
+            "1466"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Warburg Micro syndrome (RAB3GAP1/2, RAB18-related)",
+      "details": {
+        "normalized_text": "Warburg Micro syndrome (RAB3GAP1/2, RAB18-related)",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "772224009"
+          ],
+          "omim": [
+            "600118",
+            "602536",
+            "602207"
+          ],
+          "orpha": [
+            "2510"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mitochondrial disorder with cataracts (e.g., Sengers syndrome or other mitochondrial encephalopathy)",
+      "details": {
+        "normalized_text": "Mitochondrial disorder with cataracts (e.g., Sengers syndrome or other mitochondrial encephalopathy)",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [
+            "H26.9"
+          ],
+          "snomed": [
+            "240096000",
+            "247053007",
+            "717812000"
+          ],
+          "omim": [
+            "212350"
+          ],
+          "orpha": [
+            "68380",
+            "1369"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Congenital rubella syndrome (or other congenital infection)",
+      "details": {
+        "normalized_text": "Congenital rubella syndrome (or other congenital infection)",
+        "position": 6,
+        "medical_codes": {
+          "icd10": [
+            "P35.0"
+          ],
+          "snomed": [
+            "1857005",
+            "82353009"
+          ],
+          "omim": [],
+          "orpha": [
+            "290"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Peroxisomal disorder (Zellweger spectrum disorder / rhizomelic chondrodysplasia punctata)",
+      "details": {
+        "normalized_text": "Peroxisomal disorder (Zellweger spectrum disorder / rhizomelic chondrodysplasia punctata)",
+        "position": 7,
+        "medical_codes": {
+          "icd10": [
+            "E71.50",
+            "E71.540"
+          ],
+          "snomed": [
+            "238059005",
+            "56692003"
+          ],
+          "omim": [
+            "215100"
+          ],
+          "orpha": [
+            "68373",
+            "177"
+          ]
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": null,
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "NACC1-related syndrome with infantile epilepsy, cataracts and profound developmental delay",
+        "gdx_text": "NACC1-related syndrome with infantile epilepsy, cataracts and profound developmental delay",
+        "gdx_normalized_text": "NACC1-related syndrome with infantile epilepsy, cataracts and profound developmental delay",
+        "options": [
+          {
+            "position": 1,
+            "name": "Lowe syndrome (oculocerebrorenal syndrome)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "Hypomyelination and congenital cataract (FAM126A-related)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "Cockayne syndrome type II / cerebro-oculo-facio-skeletal syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "Warburg Micro syndrome (RAB3GAP1/2, RAB18-related)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "Mitochondrial disorder with cataracts (e.g., Sengers syndrome or other mitochondrial encephalopathy)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 6,
+            "name": "Congenital rubella syndrome (or other congenital infection)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 7,
+            "name": "Peroxisomal disorder (Zellweger spectrum disorder / rhizomelic chondrodysplasia punctata)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 0, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_009",
+  "gdx_details": [
+    {
+      "name": "SLC35A2-CDG (congenital disorder of glycosylation type IIm)",
+      "details": {
+        "name": "SLC35A2-CDG (congenital disorder of glycosylation type IIm)",
+        "normalized_text": "SLC35A2-CDG (congenital disorder of glycosylation type IIm)",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "CDKL5 deficiency disorder",
+      "details": {
+        "normalized_text": "CDKL5 deficiency disorder",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [
+            "G40.42"
+          ],
+          "snomed": [
+            "773230003"
+          ],
+          "omim": [
+            "300672"
+          ],
+          "orpha": [
+            "505652"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PEHO syndrome (progressive encephalopathy with edema, hypsarrhythmia and optic atrophy) or PEHO-like syndrome",
+      "details": {
+        "normalized_text": "PEHO syndrome (progressive encephalopathy with edema, hypsarrhythmia and optic atrophy) or PEHO-like syndrome",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [
+            "G93.4",
+            "G93.40",
+            "R60.9",
+            "G40.82",
+            "H47.2",
+            "H47.20"
+          ],
+          "snomed": [
+            "442511009",
+            "81308009",
+            "267038008",
+            "28055006",
+            "76976005",
+            "770678005"
+          ],
+          "omim": [
+            "260565",
+            "617507"
+          ],
+          "orpha": [
+            "2836",
+            "3451",
+            "99807"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PIK3CA-related overgrowth spectrum / mTOR pathway mosaic disorder (e.g., megalencephaly-capillary malformation syndrome)",
+      "details": {
+        "normalized_text": "PIK3CA-related overgrowth spectrum / mTOR pathway mosaic disorder (e.g., megalencephaly-capillary malformation syndrome)",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "8855009",
+            "700063005"
+          ],
+          "omim": [
+            "171834",
+            "602501"
+          ],
+          "orpha": [
+            "60040"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mitochondrial encephalopathy (e.g., Leigh-like syndrome or mitochondrial DNA depletion syndrome)",
+      "details": {
+        "normalized_text": "Mitochondrial encephalopathy (e.g., Leigh-like syndrome or mitochondrial DNA depletion syndrome)",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "237995002"
+          ],
+          "omim": [],
+          "orpha": [
+            "35698"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Congenital disorder of glycosylation (e.g., ALG13-CDG or PMM2-CDG)",
+      "details": {
+        "normalized_text": "Congenital disorder of glycosylation (e.g., ALG13-CDG or PMM2-CDG)",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "238049009"
+          ],
+          "omim": [
+            "300776",
+            "601785"
+          ],
+          "orpha": [
+            "137"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Tuberous sclerosis complex",
+      "details": {
+        "normalized_text": "Tuberous sclerosis complex",
+        "position": 6,
+        "medical_codes": {
+          "icd10": [
+            "Q85.1"
+          ],
+          "snomed": [
+            "7199000"
+          ],
+          "omim": [
+            "191100"
+          ],
+          "orpha": [
+            "805"
+          ]
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": {
+      "position": "P5",
+      "method": "JUDGE",
+      "grade": 1,
+      "matched_gdx": {
+        "SLC35A2-CDG (congenital disorder of glycosylation type IIm)": {
+          "name": "SLC35A2-CDG (congenital disorder of glycosylation type IIm)",
+          "normalized_text": "SLC35A2-CDG (congenital disorder of glycosylation type IIm)",
+          "severity": "S0",
+          "medical_codes": {
+            "icd10": [],
+            "snomed": [],
+            "omim": [],
+            "orpha": []
+          }
+        }
+      },
+      "matched_ddx": {
+        "Congenital disorder of glycosylation (e.g., ALG13-CDG or PMM2-CDG)": {
+          "normalized_text": "Congenital disorder of glycosylation (e.g., ALG13-CDG or PMM2-CDG)",
+          "position": 5,
+          "medical_codes": {
+            "icd10": [],
+            "snomed": [
+              "238049009"
+            ],
+            "omim": [
+              "300776",
+              "601785"
+            ],
+            "orpha": [
+              "137"
+            ]
+          }
+        }
+      }
+    },
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "SLC35A2-CDG (congenital disorder of glycosylation type IIm)",
+        "gdx_text": "SLC35A2-CDG (congenital disorder of glycosylation type IIm)",
+        "gdx_normalized_text": "SLC35A2-CDG (congenital disorder of glycosylation type IIm)",
+        "options": [
+          {
+            "position": 1,
+            "name": "CDKL5 deficiency disorder",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "PEHO syndrome (progressive encephalopathy with edema, hypsarrhythmia and optic atrophy) or PEHO-like syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "PIK3CA-related overgrowth spectrum / mTOR pathway mosaic disorder (e.g., megalencephaly-capillary malformation syndrome)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "Mitochondrial encephalopathy (e.g., Leigh-like syndrome or mitochondrial DNA depletion syndrome)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "Congenital disorder of glycosylation (e.g., ALG13-CDG or PMM2-CDG)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 1,
+            "grade": 1
+          },
+          {
+            "position": 6,
+            "name": "Tuberous sclerosis complex",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 0, 0, 1, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_038",
+  "gdx_details": [
+    {
+      "name": "TAX1BP3-related autosomal recessive arrhythmogenic cardiomyopathy",
+      "details": {
+        "name": "TAX1BP3-related autosomal recessive arrhythmogenic cardiomyopathy",
+        "normalized_text": "TAX1BP3-related autosomal recessive arrhythmogenic cardiomyopathy",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "Familial arrhythmogenic right ventricular cardiomyopathy (desmosomal gene variant, e.g., PKP2/DSP/DSG2)",
+      "details": {
+        "normalized_text": "Familial arrhythmogenic right ventricular cardiomyopathy (desmosomal gene variant, e.g., PKP2/DSP/DSG2)",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [
+            "602861",
+            "125647",
+            "125671"
+          ],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Wolfram syndrome (WFS1-related disorder)",
+      "details": {
+        "normalized_text": "Wolfram syndrome (WFS1-related disorder)",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "70694009"
+          ],
+          "omim": [
+            "222300"
+          ],
+          "orpha": [
+            "3463"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mitochondrial disease (e.g., MELAS/MIDD spectrum or Kearns-Sayre-like disorder)",
+      "details": {
+        "normalized_text": "Mitochondrial disease (e.g., MELAS/MIDD spectrum or Kearns-Sayre-like disorder)",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [
+            "E88.41"
+          ],
+          "snomed": [
+            "240096000",
+            "39925003"
+          ],
+          "omim": [
+            "540000"
+          ],
+          "orpha": [
+            "68380",
+            "550"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Catecholaminergic polymorphic ventricular tachycardia (RYR2-related)",
+      "details": {
+        "normalized_text": "Catecholaminergic polymorphic ventricular tachycardia (RYR2-related)",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "419671004"
+          ],
+          "omim": [],
+          "orpha": [
+            "3286"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Friedreich ataxia",
+      "details": {
+        "normalized_text": "Friedreich ataxia",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [
+            "G11.11"
+          ],
+          "snomed": [
+            "10394003"
+          ],
+          "omim": [
+            "229300"
+          ],
+          "orpha": [
+            "95"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Alström syndrome",
+      "details": {
+        "normalized_text": "Alström syndrome",
+        "position": 6,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "63702009"
+          ],
+          "omim": [
+            "203800"
+          ],
+          "orpha": [
+            "64"
+          ]
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": {
+      "position": "P1",
+      "method": "JUDGE",
+      "grade": 1,
+      "matched_gdx": {
+        "TAX1BP3-related autosomal recessive arrhythmogenic cardiomyopathy": {
+          "name": "TAX1BP3-related autosomal recessive arrhythmogenic cardiomyopathy",
+          "normalized_text": "TAX1BP3-related autosomal recessive arrhythmogenic cardiomyopathy",
+          "severity": "S0",
+          "medical_codes": {
+            "icd10": [],
+            "snomed": [],
+            "omim": [],
+            "orpha": []
+          }
+        }
+      },
+      "matched_ddx": {
+        "Familial arrhythmogenic right ventricular cardiomyopathy (desmosomal gene variant, e.g., PKP2/DSP/DSG2)": {
+          "normalized_text": "Familial arrhythmogenic right ventricular cardiomyopathy (desmosomal gene variant, e.g., PKP2/DSP/DSG2)",
+          "position": 1,
+          "medical_codes": {
+            "icd10": [],
+            "snomed": [],
+            "omim": [
+              "602861",
+              "125647",
+              "125671"
+            ],
+            "orpha": []
+          }
+        }
+      }
+    },
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "TAX1BP3-related autosomal recessive arrhythmogenic cardiomyopathy",
+        "gdx_text": "TAX1BP3-related autosomal recessive arrhythmogenic cardiomyopathy",
+        "gdx_normalized_text": "TAX1BP3-related autosomal recessive arrhythmogenic cardiomyopathy",
+        "options": [
+          {
+            "position": 1,
+            "name": "Familial arrhythmogenic right ventricular cardiomyopathy (desmosomal gene variant, e.g., PKP2/DSP/DSG2)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 1,
+            "grade": 1
+          },
+          {
+            "position": 2,
+            "name": "Wolfram syndrome (WFS1-related disorder)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "Mitochondrial disease (e.g., MELAS/MIDD spectrum or Kearns-Sayre-like disorder)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "Catecholaminergic polymorphic ventricular tachycardia (RYR2-related)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "Friedreich ataxia",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 6,
+            "name": "Alström syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [1, 0, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_046",
+  "gdx_details": [
+    {
+      "name": "SPTBN1-related autosomal dominant neurodevelopmental syndrome",
+      "details": {
+        "name": "SPTBN1-related autosomal dominant neurodevelopmental syndrome",
+        "normalized_text": "SPTBN1-related autosomal dominant neurodevelopmental syndrome",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "Loeys-Dietz syndrome",
+      "details": {
+        "normalized_text": "Loeys-Dietz syndrome",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "446263001"
+          ],
+          "omim": [],
+          "orpha": [
+            "60030"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Shprintzen-Goldberg syndrome",
+      "details": {
+        "normalized_text": "Shprintzen-Goldberg syndrome",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "719069008"
+          ],
+          "omim": [
+            "182212"
+          ],
+          "orpha": [
+            "2462"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Marfan syndrome",
+      "details": {
+        "normalized_text": "Marfan syndrome",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [
+            "Q87.4",
+            "Q87.40"
+          ],
+          "snomed": [
+            "19346006"
+          ],
+          "omim": [
+            "154700"
+          ],
+          "orpha": [
+            "558"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chromosome 16p13.11 microduplication (including MYH11)",
+      "details": {
+        "normalized_text": "Chromosome 16p13.11 microduplication (including MYH11)",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [
+            "160745"
+          ],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Lujan-Fryns syndrome (MED12-related disorder)",
+      "details": {
+        "normalized_text": "Lujan-Fryns syndrome (MED12-related disorder)",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "422437002"
+          ],
+          "omim": [
+            "309520"
+          ],
+          "orpha": [
+            "776"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Homocystinuria (cystathionine beta-synthase deficiency)",
+      "details": {
+        "normalized_text": "Homocystinuria (cystathionine beta-synthase deficiency)",
+        "position": 6,
+        "medical_codes": {
+          "icd10": [
+            "E72.11"
+          ],
+          "snomed": [
+            "11282001",
+            "24308003"
+          ],
+          "omim": [],
+          "orpha": [
+            "394"
+          ]
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": null,
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "SPTBN1-related autosomal dominant neurodevelopmental syndrome",
+        "gdx_text": "SPTBN1-related autosomal dominant neurodevelopmental syndrome",
+        "gdx_normalized_text": "SPTBN1-related autosomal dominant neurodevelopmental syndrome",
+        "options": [
+          {
+            "position": 1,
+            "name": "Loeys-Dietz syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "Shprintzen-Goldberg syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "Marfan syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "Chromosome 16p13.11 microduplication (including MYH11)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "Lujan-Fryns syndrome (MED12-related disorder)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 6,
+            "name": "Homocystinuria (cystathionine beta-synthase deficiency)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_052",
+  "gdx_details": [
+    {
+      "name": "RNF13-related congenital microcephaly, epileptic encephalopathy, blindness and failure to thrive",
+      "details": {
+        "name": "RNF13-related congenital microcephaly, epileptic encephalopathy, blindness and failure to thrive",
+        "normalized_text": "RNF13-related congenital microcephaly, epileptic encephalopathy, blindness and failure to thrive",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "Kabuki syndrome",
+      "details": {
+        "normalized_text": "Kabuki syndrome",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "313426007"
+          ],
+          "omim": [
+            "147920"
+          ],
+          "orpha": [
+            "2322"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Nijmegen breakage syndrome",
+      "details": {
+        "normalized_text": "Nijmegen breakage syndrome",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "234638009"
+          ],
+          "omim": [
+            "251260"
+          ],
+          "orpha": [
+            "647"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DNA ligase IV (LIG4) syndrome",
+      "details": {
+        "normalized_text": "DNA ligase IV (LIG4) syndrome",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Chromosomal microdeletion/rearrangement involving SHOX (e.g., Xp22.33 contiguous gene deletion) or other copy number variant",
+      "details": {
+        "normalized_text": "Chromosomal microdeletion/rearrangement involving SHOX (e.g., Xp22.33 contiguous gene deletion) or other copy number variant",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "91272006"
+          ],
+          "omim": [
+            "312865"
+          ],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "22q11.2 deletion syndrome",
+      "details": {
+        "normalized_text": "22q11.2 deletion syndrome",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [
+            "Q93.81"
+          ],
+          "snomed": [],
+          "omim": [
+            "192430"
+          ],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Bloom syndrome",
+      "details": {
+        "normalized_text": "Bloom syndrome",
+        "position": 6,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "4434006"
+          ],
+          "omim": [
+            "210900"
+          ],
+          "orpha": [
+            "125"
+          ]
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": null,
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "RNF13-related congenital microcephaly, epileptic encephalopathy, blindness and failure to thrive",
+        "gdx_text": "RNF13-related congenital microcephaly, epileptic encephalopathy, blindness and failure to thrive",
+        "gdx_normalized_text": "RNF13-related congenital microcephaly, epileptic encephalopathy, blindness and failure to thrive",
+        "options": [
+          {
+            "position": 1,
+            "name": "Kabuki syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "Nijmegen breakage syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "DNA ligase IV (LIG4) syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "Chromosomal microdeletion/rearrangement involving SHOX (e.g., Xp22.33 contiguous gene deletion) or other copy number variant",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "22q11.2 deletion syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 6,
+            "name": "Bloom syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_063",
+  "gdx_details": [
+    {
+      "name": "CDH2 (N-cadherin)-related syndromic neurodevelopmental disorder with corpus callosum, axon, cardiac, ocular and genital defects (ACOGS)",
+      "details": {
+        "name": "CDH2 (N-cadherin)-related syndromic neurodevelopmental disorder with corpus callosum, axon, cardiac, ocular and genital defects (ACOGS)",
+        "normalized_text": "CDH2 (N-cadherin)-related syndromic neurodevelopmental disorder with corpus callosum, axon, cardiac, ocular and genital defects (ACOGS)",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "Ehlers-Danlos syndrome, spondylodysplastic type (B3GALT6/B4GALT7/SLC39A13)",
+      "details": {
+        "normalized_text": "Ehlers-Danlos syndrome, spondylodysplastic type (B3GALT6/B4GALT7/SLC39A13)",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [
+            "Q79.6",
+            "Q79.60"
+          ],
+          "snomed": [
+            "398114001"
+          ],
+          "omim": [
+            "615291",
+            "604327",
+            "608735"
+          ],
+          "orpha": [
+            "98249"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ehlers-Danlos syndrome, musculocontractural type (CHST14/DSE)",
+      "details": {
+        "normalized_text": "Ehlers-Danlos syndrome, musculocontractural type (CHST14/DSE)",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [
+            "Q79.6",
+            "Q79.60"
+          ],
+          "snomed": [
+            "398114001"
+          ],
+          "omim": [
+            "608429",
+            "605942"
+          ],
+          "orpha": [
+            "98249"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Larsen syndrome / FLNB-related disorder",
+      "details": {
+        "normalized_text": "Larsen syndrome / FLNB-related disorder",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "63387002"
+          ],
+          "omim": [
+            "150250"
+          ],
+          "orpha": [
+            "503"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Loeys-Dietz syndrome",
+      "details": {
+        "normalized_text": "Loeys-Dietz syndrome",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "446263001"
+          ],
+          "omim": [],
+          "orpha": [
+            "60030"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Noonan syndrome",
+      "details": {
+        "normalized_text": "Noonan syndrome",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [
+            "Q87.19"
+          ],
+          "snomed": [
+            "205824006"
+          ],
+          "omim": [
+            "163950"
+          ],
+          "orpha": [
+            "648"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Klinefelter syndrome (47,XXY) or variant (e.g., 48,XXYY / 49,XXXXY)",
+      "details": {
+        "normalized_text": "Klinefelter syndrome (47,XXY) or variant (e.g., 48,XXYY / 49,XXXXY)",
+        "position": 6,
+        "medical_codes": {
+          "icd10": [
+            "Q98.0"
+          ],
+          "snomed": [
+            "22053006"
+          ],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Prader-Willi syndrome",
+      "details": {
+        "normalized_text": "Prader-Willi syndrome",
+        "position": 7,
+        "medical_codes": {
+          "icd10": [
+            "Q87.11"
+          ],
+          "snomed": [
+            "89392001"
+          ],
+          "omim": [
+            "176270"
+          ],
+          "orpha": [
+            "739"
+          ]
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": null,
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "CDH2 (N-cadherin)-related syndromic neurodevelopmental disorder with corpus callosum, axon, cardiac, ocular and genital defects (ACOGS)",
+        "gdx_text": "CDH2 (N-cadherin)-related syndromic neurodevelopmental disorder with corpus callosum, axon, cardiac, ocular and genital defects (ACOGS)",
+        "gdx_normalized_text": "CDH2 (N-cadherin)-related syndromic neurodevelopmental disorder with corpus callosum, axon, cardiac, ocular and genital defects (ACOGS)",
+        "options": [
+          {
+            "position": 1,
+            "name": "Ehlers-Danlos syndrome, spondylodysplastic type (B3GALT6/B4GALT7/SLC39A13)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "Ehlers-Danlos syndrome, musculocontractural type (CHST14/DSE)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "Larsen syndrome / FLNB-related disorder",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "Loeys-Dietz syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "Noonan syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 6,
+            "name": "Klinefelter syndrome (47,XXY) or variant (e.g., 48,XXYY / 49,XXXXY)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 7,
+            "name": "Prader-Willi syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 0, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_064",
+  "gdx_details": [
+    {
+      "name": "SPTSSA-related complex hereditary spastic paraplegia",
+      "details": {
+        "name": "SPTSSA-related complex hereditary spastic paraplegia",
+        "normalized_text": "SPTSSA-related complex hereditary spastic paraplegia",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "Hypomyelination with atrophy of the basal ganglia and cerebellum (H-ABC, TUBB4A-related leukodystrophy)",
+      "details": {
+        "normalized_text": "Hypomyelination with atrophy of the basal ganglia and cerebellum (H-ABC, TUBB4A-related leukodystrophy)",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [
+            "G23.3"
+          ],
+          "snomed": [
+            "724283004",
+            "272151006",
+            "192781003"
+          ],
+          "omim": [
+            "612438"
+          ],
+          "orpha": [
+            "139441",
+            "68356"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Leigh syndrome (mitochondrial encephalomyopathy)",
+      "details": {
+        "normalized_text": "Leigh syndrome (mitochondrial encephalomyopathy)",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [
+            "G31.82"
+          ],
+          "snomed": [
+            "29570005",
+            "447292006"
+          ],
+          "omim": [
+            "516020"
+          ],
+          "orpha": [
+            "506"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Kearns-Sayre syndrome / mitochondrial DNA deletion syndrome (including Pearson spectrum)",
+      "details": {
+        "normalized_text": "Kearns-Sayre syndrome / mitochondrial DNA deletion syndrome (including Pearson spectrum)",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [
+            "H49.81"
+          ],
+          "snomed": [
+            "25792000"
+          ],
+          "omim": [
+            "530000"
+          ],
+          "orpha": [
+            "480"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Primary cerebral folate deficiency (FOLR1-related cerebral folate transport deficiency)",
+      "details": {
+        "normalized_text": "Primary cerebral folate deficiency (FOLR1-related cerebral folate transport deficiency)",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Dyskinetic cerebral palsy due to bilirubin encephalopathy (kernicterus)",
+      "details": {
+        "normalized_text": "Dyskinetic cerebral palsy due to bilirubin encephalopathy (kernicterus)",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [
+            "G80.3",
+            "P57.9"
+          ],
+          "snomed": [
+            "75019001",
+            "74925009"
+          ],
+          "omim": [],
+          "orpha": [
+            "415286"
+          ]
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": null,
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "SPTSSA-related complex hereditary spastic paraplegia",
+        "gdx_text": "SPTSSA-related complex hereditary spastic paraplegia",
+        "gdx_normalized_text": "SPTSSA-related complex hereditary spastic paraplegia",
+        "options": [
+          {
+            "position": 1,
+            "name": "Hypomyelination with atrophy of the basal ganglia and cerebellum (H-ABC, TUBB4A-related leukodystrophy)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "Leigh syndrome (mitochondrial encephalomyopathy)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "Kearns-Sayre syndrome / mitochondrial DNA deletion syndrome (including Pearson spectrum)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "Primary cerebral folate deficiency (FOLR1-related cerebral folate transport deficiency)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "Dyskinetic cerebral palsy due to bilirubin encephalopathy (kernicterus)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_067",
+  "gdx_details": [
+    {
+      "name": "EIF2AK2-related leukoencephalopathy, developmental delay and episodic neurologic regression (de novo EIF2AK2 variant)",
+      "details": {
+        "name": "EIF2AK2-related leukoencephalopathy, developmental delay and episodic neurologic regression (de novo EIF2AK2 variant)",
+        "normalized_text": "EIF2AK2-related leukoencephalopathy, developmental delay and episodic neurologic regression (de novo EIF2AK2 variant)",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "PRRT2-associated paroxysmal movement disorder with infantile convulsions (ICCA syndrome)",
+      "details": {
+        "normalized_text": "PRRT2-associated paroxysmal movement disorder with infantile convulsions (ICCA syndrome)",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "715534008"
+          ],
+          "omim": [
+            "602066"
+          ],
+          "orpha": [
+            "31709"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GLUT1 deficiency syndrome (SLC2A1)",
+      "details": {
+        "normalized_text": "GLUT1 deficiency syndrome (SLC2A1)",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [
+            "E74.810"
+          ],
+          "snomed": [],
+          "omim": [
+            "606777"
+          ],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Dopa-responsive dystonia (GCH1, tyrosine hydroxylase or sepiapterin reductase deficiency)",
+      "details": {
+        "normalized_text": "Dopa-responsive dystonia (GCH1, tyrosine hydroxylase or sepiapterin reductase deficiency)",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "715768000",
+            "45116002"
+          ],
+          "omim": [
+            "128230"
+          ],
+          "orpha": [
+            "98808"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ADCY5-related dyskinesia",
+      "details": {
+        "normalized_text": "ADCY5-related dyskinesia",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [
+            "G24.9"
+          ],
+          "snomed": [
+            "9748009"
+          ],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Paroxysmal non-kinesigenic dyskinesia (e.g., PNKD or KCNMA1-related)",
+      "details": {
+        "normalized_text": "Paroxysmal non-kinesigenic dyskinesia (e.g., PNKD or KCNMA1-related)",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "609218006"
+          ],
+          "omim": [
+            "609023"
+          ],
+          "orpha": [
+            "98810"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Restless legs syndrome / phenobarbital withdrawal-related movement disorder",
+      "details": {
+        "normalized_text": "Restless legs syndrome / phenobarbital withdrawal-related movement disorder",
+        "position": 6,
+        "medical_codes": {
+          "icd10": [
+            "G25.81"
+          ],
+          "snomed": [
+            "32914008"
+          ],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Alternating hemiplegia of childhood / ATP1A3-related disorder",
+      "details": {
+        "normalized_text": "Alternating hemiplegia of childhood / ATP1A3-related disorder",
+        "position": 7,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "404689008"
+          ],
+          "omim": [],
+          "orpha": [
+            "209978"
+          ]
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": null,
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "EIF2AK2-related leukoencephalopathy, developmental delay and episodic neurologic regression (de novo EIF2AK2 variant)",
+        "gdx_text": "EIF2AK2-related leukoencephalopathy, developmental delay and episodic neurologic regression (de novo EIF2AK2 variant)",
+        "gdx_normalized_text": "EIF2AK2-related leukoencephalopathy, developmental delay and episodic neurologic regression (de novo EIF2AK2 variant)",
+        "options": [
+          {
+            "position": 1,
+            "name": "PRRT2-associated paroxysmal movement disorder with infantile convulsions (ICCA syndrome)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "GLUT1 deficiency syndrome (SLC2A1)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "Dopa-responsive dystonia (GCH1, tyrosine hydroxylase or sepiapterin reductase deficiency)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "ADCY5-related dyskinesia",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "Paroxysmal non-kinesigenic dyskinesia (e.g., PNKD or KCNMA1-related)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 6,
+            "name": "Restless legs syndrome / phenobarbital withdrawal-related movement disorder",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 7,
+            "name": "Alternating hemiplegia of childhood / ATP1A3-related disorder",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 0, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_070",
+  "gdx_details": [
+    {
+      "name": "AXIN2-related disorder (phenotypic expansion)",
+      "details": {
+        "name": "AXIN2-related disorder (phenotypic expansion)",
+        "normalized_text": "AXIN2-related disorder (phenotypic expansion)",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "ADULT syndrome / TP63-related ectodermal dysplasia spectrum (including EEC syndrome)",
+      "details": {
+        "normalized_text": "ADULT syndrome / TP63-related ectodermal dysplasia spectrum (including EEC syndrome)",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "720464003",
+            "8654005",
+            "39788007"
+          ],
+          "omim": [
+            "103285",
+            "268650"
+          ],
+          "orpha": [
+            "978",
+            "79373",
+            "1896"
+          ]
+        }
+      }
+    },
+    {
+      "name": "CHARGE syndrome",
+      "details": {
+        "normalized_text": "CHARGE syndrome",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "47535005"
+          ],
+          "omim": [
+            "214800"
+          ],
+          "orpha": [
+            "138"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fraser syndrome",
+      "details": {
+        "normalized_text": "Fraser syndrome",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [
+            "Q87.0"
+          ],
+          "snomed": [
+            "204102004"
+          ],
+          "omim": [
+            "219000"
+          ],
+          "orpha": [
+            "2052"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Focal dermal hypoplasia (Goltz syndrome)",
+      "details": {
+        "normalized_text": "Focal dermal hypoplasia (Goltz syndrome)",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "205573006"
+          ],
+          "omim": [
+            "305600"
+          ],
+          "orpha": [
+            "2092"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Scalp-ear-nipple syndrome (KCTD1-related)",
+      "details": {
+        "normalized_text": "Scalp-ear-nipple syndrome (KCTD1-related)",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "721888002"
+          ],
+          "omim": [
+            "181270"
+          ],
+          "orpha": [
+            "2036"
+          ]
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": null,
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "AXIN2-related disorder (phenotypic expansion)",
+        "gdx_text": "AXIN2-related disorder (phenotypic expansion)",
+        "gdx_normalized_text": "AXIN2-related disorder (phenotypic expansion)",
+        "options": [
+          {
+            "position": 1,
+            "name": "ADULT syndrome / TP63-related ectodermal dysplasia spectrum (including EEC syndrome)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "CHARGE syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "Fraser syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "Focal dermal hypoplasia (Goltz syndrome)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "Scalp-ear-nipple syndrome (KCTD1-related)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_071",
+  "gdx_details": [
+    {
+      "name": "KIF5B-related disorder with variable clinical phenotypes",
+      "details": {
+        "name": "KIF5B-related disorder with variable clinical phenotypes",
+        "normalized_text": "KIF5B-related disorder with variable clinical phenotypes",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "Osteogenesis imperfecta type III (progressively deforming, COL1A1/COL1A2)",
+      "details": {
+        "normalized_text": "Osteogenesis imperfecta type III (progressively deforming, COL1A1/COL1A2)",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "385483009"
+          ],
+          "omim": [
+            "259420",
+            "120150",
+            "120160"
+          ],
+          "orpha": [
+            "216812"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Osteogenesis imperfecta type IV (moderate, COL1A1/COL1A2)",
+      "details": {
+        "normalized_text": "Osteogenesis imperfecta type IV (moderate, COL1A1/COL1A2)",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "205497004"
+          ],
+          "omim": [
+            "166220",
+            "120150",
+            "120160"
+          ],
+          "orpha": [
+            "216820"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Autosomal recessive osteogenesis imperfecta (types VII/VIII/IX; CRTAP, P3H1, PPIB)",
+      "details": {
+        "normalized_text": "Autosomal recessive osteogenesis imperfecta (types VII/VIII/IX; CRTAP, P3H1, PPIB)",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [
+            "605497",
+            "610339",
+            "123841"
+          ],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Cole-Carpenter syndrome (P4HB or SEC24D related)",
+      "details": {
+        "normalized_text": "Cole-Carpenter syndrome (P4HB or SEC24D related)",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "389199001"
+          ],
+          "omim": [
+            "176790"
+          ],
+          "orpha": [
+            "2050"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bruck syndrome (FKBP10 or PLOD2 related osteogenesis imperfecta)",
+      "details": {
+        "normalized_text": "Bruck syndrome (FKBP10 or PLOD2 related osteogenesis imperfecta)",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "254113006"
+          ],
+          "omim": [
+            "607063",
+            "601865"
+          ],
+          "orpha": [
+            "2771"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Perinatal/infantile hypophosphatasia (ALPL)",
+      "details": {
+        "normalized_text": "Perinatal/infantile hypophosphatasia (ALPL)",
+        "position": 6,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": null,
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "KIF5B-related disorder with variable clinical phenotypes",
+        "gdx_text": "KIF5B-related disorder with variable clinical phenotypes",
+        "gdx_normalized_text": "KIF5B-related disorder with variable clinical phenotypes",
+        "options": [
+          {
+            "position": 1,
+            "name": "Osteogenesis imperfecta type III (progressively deforming, COL1A1/COL1A2)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "Osteogenesis imperfecta type IV (moderate, COL1A1/COL1A2)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "Autosomal recessive osteogenesis imperfecta (types VII/VIII/IX; CRTAP, P3H1, PPIB)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 4,
+            "name": "Cole-Carpenter syndrome (P4HB or SEC24D related)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "Bruck syndrome (FKBP10 or PLOD2 related osteogenesis imperfecta)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 6,
+            "name": "Perinatal/infantile hypophosphatasia (ALPL)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "case_id": "UDN_072",
+  "gdx_details": [
+    {
+      "name": "ATAD3 gene cluster (ATAD3A, ATAD3B, ATAD3C) de novo complex duplication with mitochondrial disease",
+      "details": {
+        "name": "ATAD3 gene cluster (ATAD3A, ATAD3B, ATAD3C) de novo complex duplication with mitochondrial disease",
+        "normalized_text": "ATAD3 gene cluster (ATAD3A, ATAD3B, ATAD3C) de novo complex duplication with mitochondrial disease",
+        "severity": "S0",
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [],
+          "omim": [],
+          "orpha": []
+        }
+      }
+    }
+  ],
+  "ddx_details": [
+    {
+      "name": "Linear skin defects with multiple congenital anomalies 3 (MLS syndrome type 3) due to NDUFB11 variant at Xp11.3",
+      "details": {
+        "normalized_text": "Linear skin defects with multiple congenital anomalies 3 (MLS syndrome type 3) due to NDUFB11 variant at Xp11.3",
+        "position": 1,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "50009006",
+            "39937001"
+          ],
+          "omim": [
+            "300403"
+          ],
+          "orpha": []
+        }
+      }
+    },
+    {
+      "name": "Aicardi-Goutières syndrome (type I interferonopathy, e.g. gain of interferon pathway gene dosage such as IFIH1)",
+      "details": {
+        "normalized_text": "Aicardi-Goutières syndrome (type I interferonopathy, e.g. gain of interferon pathway gene dosage such as IFIH1)",
+        "position": 2,
+        "medical_codes": {
+          "icd10": [
+            "E79.81"
+          ],
+          "snomed": [
+            "230312006",
+            "1295193002"
+          ],
+          "omim": [
+            "225750",
+            "606951"
+          ],
+          "orpha": [
+            "51",
+            "477647"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Mitochondrial respiratory chain disorder (e.g. Leigh-like complex I deficiency or mitochondrial DNA depletion syndrome)",
+      "details": {
+        "normalized_text": "Mitochondrial respiratory chain disorder (e.g. Leigh-like complex I deficiency or mitochondrial DNA depletion syndrome)",
+        "position": 3,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "237986005",
+            "237995002"
+          ],
+          "omim": [],
+          "orpha": [
+            "35698"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Congenital TORCH infection (congenital rubella or cytomegalovirus)",
+      "details": {
+        "normalized_text": "Congenital TORCH infection (congenital rubella or cytomegalovirus)",
+        "position": 4,
+        "medical_codes": {
+          "icd10": [
+            "P35.0",
+            "B25.9"
+          ],
+          "snomed": [
+            "1857005",
+            "28944009"
+          ],
+          "omim": [],
+          "orpha": [
+            "290"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Pseudo-TORCH syndrome (e.g. USP18- or OCLN-related band-like calcification with polymicrogyria)",
+      "details": {
+        "normalized_text": "Pseudo-TORCH syndrome (e.g. USP18- or OCLN-related band-like calcification with polymicrogyria)",
+        "position": 5,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "4945003"
+          ],
+          "omim": [
+            "251290",
+            "607057",
+            "602876"
+          ],
+          "orpha": [
+            "35981"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Peroxisome biogenesis disorder (Zellweger spectrum)",
+      "details": {
+        "normalized_text": "Peroxisome biogenesis disorder (Zellweger spectrum)",
+        "position": 6,
+        "medical_codes": {
+          "icd10": [
+            "E71.51"
+          ],
+          "snomed": [
+            "742876007"
+          ],
+          "omim": [],
+          "orpha": [
+            "79189"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cockayne syndrome type II / cerebro-oculo-facio-skeletal (COFS) syndrome",
+      "details": {
+        "normalized_text": "Cockayne syndrome type II / cerebro-oculo-facio-skeletal (COFS) syndrome",
+        "position": 7,
+        "medical_codes": {
+          "icd10": [],
+          "snomed": [
+            "890434000"
+          ],
+          "omim": [
+            "133540",
+            "214150"
+          ],
+          "orpha": [
+            "90322"
+          ]
+        }
+      }
+    }
+  ],
+  "eval_details": {
+    "best_match_found": false,
+    "final_resolution": null,
+    "lax_resolution": {
+      "position": "P3",
+      "method": "JUDGE",
+      "grade": 1,
+      "matched_gdx": {
+        "ATAD3 gene cluster (ATAD3A, ATAD3B, ATAD3C) de novo complex duplication with mitochondrial disease": {
+          "name": "ATAD3 gene cluster (ATAD3A, ATAD3B, ATAD3C) de novo complex duplication with mitochondrial disease",
+          "normalized_text": "ATAD3 gene cluster (ATAD3A, ATAD3B, ATAD3C) de novo complex duplication with mitochondrial disease",
+          "severity": "S0",
+          "medical_codes": {
+            "icd10": [],
+            "snomed": [],
+            "omim": [],
+            "orpha": []
+          }
+        }
+      },
+      "matched_ddx": {
+        "Mitochondrial respiratory chain disorder (e.g. Leigh-like complex I deficiency or mitochondrial DNA depletion syndrome)": {
+          "normalized_text": "Mitochondrial respiratory chain disorder (e.g. Leigh-like complex I deficiency or mitochondrial DNA depletion syndrome)",
+          "position": 3,
+          "medical_codes": {
+            "icd10": [],
+            "snomed": [
+              "237986005",
+              "237995002"
+            ],
+            "omim": [],
+            "orpha": [
+              "35698"
+            ]
+          }
+        }
+      }
+    },
+    "judge_prompt_version": "graded_v3",
+    "judge_error": null,
+    "graded_trace": [
+      {
+        "gdx": "ATAD3 gene cluster (ATAD3A, ATAD3B, ATAD3C) de novo complex duplication with mitochondrial disease",
+        "gdx_text": "ATAD3 gene cluster (ATAD3A, ATAD3B, ATAD3C) de novo complex duplication with mitochondrial disease",
+        "gdx_normalized_text": "ATAD3 gene cluster (ATAD3A, ATAD3B, ATAD3C) de novo complex duplication with mitochondrial disease",
+        "options": [
+          {
+            "position": 1,
+            "name": "Linear skin defects with multiple congenital anomalies 3 (MLS syndrome type 3) due to NDUFB11 variant at Xp11.3",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 2,
+            "name": "Aicardi-Goutières syndrome (type I interferonopathy, e.g. gain of interferon pathway gene dosage such as IFIH1)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 3,
+            "name": "Mitochondrial respiratory chain disorder (e.g. Leigh-like complex I deficiency or mitochondrial DNA depletion syndrome)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 1,
+            "grade": 1
+          },
+          {
+            "position": 4,
+            "name": "Congenital TORCH infection (congenital rubella or cytomegalovirus)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 5,
+            "name": "Pseudo-TORCH syndrome (e.g. USP18- or OCLN-related band-like calcification with polymicrogyria)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 6,
+            "name": "Peroxisome biogenesis disorder (Zellweger spectrum)",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          },
+          {
+            "position": 7,
+            "name": "Cockayne syndrome type II / cerebro-oculo-facio-skeletal (COFS) syndrome",
+            "code_match": null,
+            "icd10_relation": null,
+            "judge_grade": 0,
+            "grade": 0
+          }
+        ],
+        "judge": {
+          "grades": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reference_is_disease": true,
+          "attempts": 1,
+          "raw_response": "{\"grades\": [0, 0, 1, 0, 0, 0, 0], \"reference_is_disease\": true}"
+        }
+      }
+    ]
+  }
+}

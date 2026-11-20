@@ -1092,6 +1092,9 @@ comparación es por pares, caso a caso (McNemar exacto).
   a 71,2 %).
 - En Windows hay que lanzar `main.py` con `PYTHONUTF8=1`: imprime emojis y la
   consola cp1252 falla al redirigir la salida.
+- Desde el 17-nov está en `docs/benchmark-report-v5.html`, sección «Raras HPO v3 ·
+  Claude Fable 5.2 frente a Sol y Terra». La genera `hpo_v3_fable()` de
+  `build_report.py` con las mismas carpetas.
 
 ## Con imágenes: MedReaMM con el evaluador V5 (11-nov-2026)
 

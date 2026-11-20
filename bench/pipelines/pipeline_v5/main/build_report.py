@@ -166,6 +166,11 @@ MEDREAMM_ADV_RUN = 'pilot250_fable52_advanced_TI_n5'
 MEDREAMM_ADV_COST = {'fable_adv': (25.706, 246), 'sol_adv': (5.064, 249)}
 # HPO v3 (10-nov-2026): same Terra and Sol lists, Gemini 3.8 Flash with graded_v3
 HPO_V3_TAG = '__judge_gemini_3_8_flash'
+# Claude Fable 5.2 low on the four smaller HPO v3 datasets (13-nov-2026): full run with the same
+# prompt as the Sol and Terra lists and the same judge as their v3 scoring (Flash, graded_v3)
+FABLE_HPO_FOLDER = 'claude_fable_5_2_low'
+FABLE_HPO = ['lirical_hpo', 'mygene2_hpo', 'hms_hpo', 'mme_hpo']
+FABLE_PRICE = (8.0, 40.0)
 BASELINE_PRICES = {'gpt-6.1-sol': (2.0, 10.0), 'gpt-5.6-terra': (2.0, 12.0), 'gpt-5.4-mini': (0.75, 4.5), 'claude-opus-5': (5.0, 25.0)}
 # Same lists graded with graded_v3 by Gemini 3.8 Flash: the bridge before Google retires 2.5 Pro on 1-dec-2026
 FLASH_V3_TAG = '__judge_gemini_3_8_flash_graded_v3'
@@ -917,6 +922,46 @@ def hpo_v3():
     return {'rows': rows, 'total': total, 'judgeCost': round(judge_cost, 2)}
 
 
+def hpo_v3_fable():
+    """Claude Fable 5.2 low against Sol and Terra on the HPO v3 datasets Fable has run (13-nov-2026).
+    Same strict position as hpo_v3, on the cases the three models share."""
+    folders = {**HPO_FOLDERS, 'fable': FABLE_HPO_FOLDER}
+    labels = {key: label for key, label, _ in HPO}
+    strict = {m: {} for m in folders}
+    rows, lengths, tokens, judge_cost = [], [], [0, 0], 0.0
+    for key in FABLE_HPO:
+        root = os.path.join(OUTPUT_ROOT, f'{key}_v3', 'juanjo_classic_v2')
+        runs = {m: finished_run(os.path.join(root, f + HPO_V3_TAG)) for m, f in HPO_FOLDERS.items()}
+        runs['fable'] = finished_run(os.path.join(root, FABLE_HPO_FOLDER))
+        if not all(runs.values()):
+            continue
+        details = {m: load_details(os.path.join(r, 'evaluation_details.txt')) for m, r in runs.items()}
+        ids = sorted(set.intersection(*(set(d) for d in details.values())))
+        keys = [f'{key}:{i}' for i in ids]
+        for m in folders:
+            strict[m].update({f'{key}:{i}': strict_position(details[m][i], False) for i in ids})
+        rows.append({'label': labels[key], 'n': len(keys), **{m: metrics([strict[m][k] for k in keys]) for m in folders},
+                     'r1': paired(strict['fable'], strict['sol'], keys, 1), 'r5': paired(strict['fable'], strict['sol'], keys, 5)})
+        fable_folder = os.path.join(root, FABLE_HPO_FOLDER)
+        lengths += [len(c.get('ddx_details', {})) for c in load_labeled(fable_folder)]
+        # Generation tokens from the «Claude usage — input=…, output=…» lines of the emulator
+        with open(os.path.join(fable_folder, 'emulator.log'), 'r', encoding='utf-8', errors='ignore') as f:
+            for a, b in re.findall(r'input=([\d,]+), output=([\d,]+)', f.read()):
+                tokens[0] += int(a.replace(',', ''))
+                tokens[1] += int(b.replace(',', ''))
+        with open(os.path.join(runs['fable'], 'summary.json'), 'r', encoding='utf-8') as f:
+            judge_cost += json.load(f)['judge'].get('estimated_cost_usd') or 0
+    keys = list(strict['fable'])
+    if not keys:
+        return None
+    total = {'label': 'Total', 'n': len(keys), **{m: metrics([strict[m][k] for k in keys]) for m in folders},
+             'r1': paired(strict['fable'], strict['sol'], keys, 1), 'r5': paired(strict['fable'], strict['sol'], keys, 5),
+             'terraR1': paired(strict['fable'], strict['terra'], keys, 1), 'terraR5': paired(strict['fable'], strict['terra'], keys, 5)}
+    cost = (tokens[0] * FABLE_PRICE[0] + tokens[1] * FABLE_PRICE[1]) / 1e6
+    return {'rows': rows, 'total': total, 'options': statistics.median(lengths), 'cost': round(cost, 2),
+            'perCase': cost / len(lengths), 'judgeCost': round(judge_cost, 2)}
+
+
 def hpo_sermas():
     """Sol and Terra with the sermas prompt against juanjo_classic_v2 on the same HPO v2 cases, Flash judge on both."""
     prompts = ('juanjo_classic_v2', SERMAS_PROMPT)
@@ -1206,6 +1251,7 @@ def collect():
     data['baseline'] = narrative_baseline()
     data['extra'] = narrative_extra()
     data['hpoV3'] = hpo_v3()
+    data['hpoV3Fable'] = hpo_v3_fable()
 
     data['hpoTotal'] = {'label': 'Total', 'nOriginal': sum(r['nOriginal'] for r in data['hpo']),
                         'n': len(totals['v4']), 'nClinical': sum(r['nClinical'] for r in data['hpo']),
@@ -2576,6 +2622,66 @@ def hpo_v3_section(data):
 '''
 
 
+def hpo_v3_fable_section(data):
+    s = data.get('hpoV3Fable')
+    if not s:
+        return ''
+    t = s['total']
+    models = (('terra', 'Terra'), ('sol', 'Sol'), ('fable', 'Fable'))
+
+    def cells(r):
+        return ''.join(
+            ''.join(f'<td>{pct(r[m][k])}</td>' for m, _ in models) +
+            f'<td>{r[k]["wins"]} / {r[k]["losses"]}</td><td>{p_value(r[k]["p"])}</td>'
+            for k in ('r1', 'r5'))
+
+    rows = '\n'.join(f'<tr><td>{r["label"]}</td><td>{thousands(r["n"])}</td>{cells(r)}</tr>' for r in s['rows'])
+    rows += f'\n<tr class="group-row"><td>Total</td><td>{thousands(t["n"])}</td>{cells(t)}</tr>'
+    heads = ''.join(f'<th>R@{k} {name}</th>' for k in (1,) for _, name in models) + '<th>Fable / Sol</th><th>p</th>'
+    heads += ''.join(f'<th>R@5 {name}</th>' for _, name in models) + '<th>Fable / Sol</th><th>p</th>'
+    wins = [f'{r["label"]} (R@{k[1]}, {r[k]["wins"]} / {r[k]["losses"]}, {p_text(r[k]["p"])})'
+            for r in s['rows'] for k in ('r1', 'r5') if r[k]['p'] < 0.05 and r[k]['wins'] > r[k]['losses']]
+    losses = [f'{r["label"]} (R@{k[1]}, {r[k]["wins"]} / {r[k]["losses"]}, {p_text(r[k]["p"])})'
+              for r in s['rows'] for k in ('r1', 'r5') if r[k]['p'] < 0.05 and r[k]['wins'] < r[k]['losses']]
+    by_dataset = ''
+    if wins or losses:
+        by_dataset = ('Por dataset se compensa: ' + (f'gana en {", ".join(wins)}' if wins else '') +
+                      ('; ' if wins and losses else '') + (f'pierde en {", ".join(losses)}' if losses else '') + '.')
+    return f'''
+  <div class="section">
+    <div class="section-title">Raras HPO v3 · Claude Fable 5.2 frente a Sol y Terra (13-nov)</div>
+    <div class="callout callout-info">
+      Fable 5.2 es el modelo del análisis en profundidad de la web. Aquí se comprueba en raras con solo fenotipo, donde Opus 5 quedaba
+      claramente por detrás de Sol (sección «Raras HPO v2 · Claude Opus 5»). Run completo de Fable low sobre los cuatro datasets pequeños
+      de HPO v3 ({thousands(t["n"])} casos), con el mismo prompt (<code>juanjo_classic_v2</code>) y los mismos parámetros que las listas
+      de Sol y Terra, y el mismo juez que su puntuación v3 (Gemini 3.8 Flash con <code>graded_v3</code>).
+      <strong>Fable acierta en P1 el {pct(t["fable"]["r1"])} y Sol el {pct(t["sol"]["r1"])}</strong>
+      ({t["r1"]["wins"]} / {t["r1"]["losses"]}, {p_text(t["r1"]["p"])}); en R@5, {pct(t["fable"]["r5"])} frente a {pct(t["sol"]["r5"])}
+      ({t["r5"]["wins"]} / {t["r5"]["losses"]}, {p_text(t["r5"]["p"])}): empatan. A Terra le gana con claridad:
+      {t["terraR1"]["wins"]} / {t["terraR1"]["losses"]} en R@1 y {t["terraR5"]["wins"]} / {t["terraR5"]["losses"]} en R@5.
+      {by_dataset}
+      En MyGene2, la mayoría de los casos que pierde son unas pocas enfermedades repetidas en varias familias (CLIFAHDD, artrogriposis
+      distal tipo 5, opsismodisplasia, Gordon, Nager), así que la p exagera la diferencia.
+      En raras con solo fenotipo Fable no marca la diferencia, pero tampoco empeora; su ventaja está en los casos reales narrados y
+      con imágenes (secciones de arriba).
+    </div>
+    <div class="table-scroll">
+    <table class="num">
+      <thead><tr><th>Dataset</th><th>Casos</th>{heads}</tr></thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">McNemar exacto sobre los casos que tienen los tres modelos; «Fable / Sol» son los casos que acierta Fable y no Sol, y
+      al revés. Fable da {num(s["options"], 0)} opciones de mediana. Generación: {num(s["cost"], 2)} $, unos {num(100 * s["perCase"], 1)} c$
+      por caso (líneas «Claude usage» del <code>emulator.log</code>, a {num(FABLE_PRICE[0], 0)} / {num(FABLE_PRICE[1], 0)} $ por millón de
+      tokens), frente a ≈ 1 c$ de Sol. Juez: ≈ {num(s["judgeCost"], 2)} $. Configuraciones:
+      <code>config_claudefable52_low_&lt;dataset&gt;_hpo_v3.yaml</code>.</p>
+  </div>
+'''
+
+
 def build_html(data):
     # Judge and prompt behind the main narrative figures: the report reads each model's latest run,
     # so re-running one model with another judge would mix them
@@ -2653,7 +2759,7 @@ def build_html(data):
 <div class="hero">
   <div class="hero-badge">Borrador · Pipeline V5 <code>{judge_prompt}</code> · {stamp}</div>
   <h1>Pipeline V5: narrativo y raras</h1>
-  <p>{f"<code>narrative_v2</code> v0.2, con los casos reales validados por David: la línea base oficial y los 17 modelos añadidos el 11-nov están en las primeras secciones, con juez Gemini 3.8 Flash. Raras HPO v3 (2.907 casos) y MedReaMM con imágenes también tienen ya cifras con el evaluador V5 y Flash; con imágenes, también Claude Fable 5.2 por el análisis en profundidad del Server (12-nov). Debajo, la v0.1 (sin validación clínica), las pruebas hechas con ella y raras HPO v2 (3.006 casos), con juez {judge_name} salvo donde se indica." if data.get("baseline") else f"<code>narrative_v2</code> v0.1 (300 casos, sin validación clínica) y raras HPO v2 (3.006 casos), con el evaluador V5 y juez {judge_name}."}
+  <p>{f"<code>narrative_v2</code> v0.2, con los casos reales validados por David: la línea base oficial y los 17 modelos añadidos el 11-nov están en las primeras secciones, con juez Gemini 3.8 Flash. Raras HPO v3 (2.907 casos) y MedReaMM con imágenes también tienen ya cifras con el evaluador V5 y Flash; con imágenes, también Claude Fable 5.2 por el análisis en profundidad del Server (12-nov), y Fable 5.2 en raras HPO v3 (13-nov). Debajo, la v0.1 (sin validación clínica), las pruebas hechas con ella y raras HPO v2 (3.006 casos), con juez {judge_name} salvo donde se indica." if data.get("baseline") else f"<code>narrative_v2</code> v0.1 (300 casos, sin validación clínica) y raras HPO v2 (3.006 casos), con el evaluador V5 y juez {judge_name}."}
      La serie histórica (Pipeline V4, <code>all_256_clean</code>) sigue en el informe strict de texto.</p>
 {mixed_note}
   <p class="hero-nav">
@@ -2864,6 +2970,7 @@ def build_html(data):
 {judges_section(data)}
 {graded_v3_section(data)}
 {hpo_v3_section(data)}
+{hpo_v3_fable_section(data)}
   <div class="section">
     <div class="section-title">Raras HPO v2 · Terra 5.6 low · 3.006 casos</div>
     <div class="callout callout-info">
