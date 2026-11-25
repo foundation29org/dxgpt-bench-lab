@@ -153,6 +153,12 @@ gold de esas listas por el que tiene ahora `DATASET_PATH` y quita los casos
 que ya no están en el dataset. Sirve para re-puntuar cuando se corrige el gold
 (`narrative_v2` v0.2, HPO v2) sin generar listas nuevas.
 
+El labeler guarda los códigos de Text Analytics for Health en
+`bench/pipelines/ta4h_codes_cache.json` y no vuelve a pagar un diagnóstico que
+ya etiquetó otro run (ver `utils/ta4h_cache.py`). La caché se apaga con
+`TA4H_CACHE=off`. `py utils/ta4h_cache.py seed bench`, desde la raíz de `eval`,
+la rellena con los `*___ddxs_from_labeler.json` que haya en disco.
+
 `EVALUATOR.CASE_LIMIT: N` evalúa solo los primeros N casos (prueba rápida).
 
 Si el juez falla tres veces en un caso (Gemini devuelve a veces 503 «high

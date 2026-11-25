@@ -70,6 +70,11 @@ El emulador y el labeler son los de V4. Lo que cambia en V5 es el evaluador.
 
 - Envía cada diagnóstico de la lista a Azure Text Analytics for Health y
   guarda los códigos SNOMED, ICD-10, OMIM y ORPHA que reconoce.
+- Cada diagnóstico enviado se paga (20 $ por 1.000). Los códigos se guardan en
+  `bench/pipelines/ta4h_codes_cache.json` (`utils/ta4h_cache.py`), y un nombre
+  ya etiquetado en otro run no se vuelve a enviar. En oct–nov 2026 el 56 % de
+  los envíos eran repetidos. La caché solo guarda respuestas correctas, y se
+  apaga con `TA4H_CACHE=off`; para empezar de cero se borra el fichero.
 - Escribe `*___ddxs_from_labeler.json`, que es la entrada del evaluador: el
   caso, su gold y la lista con códigos.
 - En `narrative_v2` el gold no lleva códigos, así que los códigos de la lista

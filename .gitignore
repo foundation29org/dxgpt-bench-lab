@@ -80,3 +80,5 @@ Thumbs.db
 PropuestasDocs/
 # Squad: ignore runtime state (logs, inbox, sessions)
 .squad
+# Leftovers of the TA4H code cache (lock, temp file, unusable backup)
+bench/pipelines/ta4h_codes_cache.json.*

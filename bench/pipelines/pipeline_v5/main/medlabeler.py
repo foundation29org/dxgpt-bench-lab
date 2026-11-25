@@ -10,6 +10,7 @@ Features:
 - Azure Text Analytics integration for medical entity recognition
 - Batch processing for efficiency
 - Deduplication to avoid redundant API calls
+- Persistent cache across runs (utils/ta4h_cache.py): DDX texts labeled before are not sent again
 - Progress tracking and error handling
 - Clean terminal output for monitoring
 """
@@ -27,6 +28,13 @@ from azure.ai.textanalytics import TextAnalyticsClient
 from azure.core.credentials import AzureKeyCredential
 from dotenv import load_dotenv
 
+# Add project root to path (so we can import utils)
+project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+
+from utils.ta4h_cache import TA4HCodeCache
+
 # Load environment variables
 load_dotenv()
 
@@ -40,7 +48,9 @@ class MedicalLabeler:
             logger: Optional logger instance
         """
         self.logger = logger
-        
+        # Texts whose Azure call failed: their empty codes must not go to the persistent cache
+        self._failed_texts: Set[str] = set()
+
         # Get Azure credentials from environment
         self.endpoint = os.getenv('AZURE_LANGUAGE_ENDPOINT')
         self.key = os.getenv('AZURE_LANGUAGE_KEY')
@@ -134,6 +144,7 @@ class MedicalLabeler:
             if response is None:
                 if self.logger:
                     self.logger.error("Azure Text Analytics returned None response")
+                self._failed_texts.update(texts)
                 return {text: {"icd10": [], "snomed": [], "omim": [], "orpha": []} for text in texts}
             
             results = {}
@@ -191,6 +202,7 @@ class MedicalLabeler:
                     # Handle Azure Text Analytics errors
                     error_msg = f"Azure Text Analytics error for text: {original_text[:50]}..."
                     print(f"⚠️  {error_msg}")
+                    self._failed_texts.add(original_text)
                     
                     if self.logger:
                         self.logger.error(f"AZURE_ERROR: {error_msg}")
@@ -210,7 +222,8 @@ class MedicalLabeler:
         except Exception as e:
             error_msg = f"❌ Error calling Azure Text Analytics: {str(e)}"
             print(error_msg)
-            
+            self._failed_texts.update(texts)
+
             if self.logger:
                 self.logger.error(f"AZURE_API_FAILURE: {error_msg}")
                 self.logger.error(f"Exception type: {type(e).__name__}")
@@ -287,27 +300,45 @@ class MedicalLabeler:
             if len(unique_ddx_texts) > 10:
                 self.logger.info(f"... and {len(unique_ddx_texts) - 10} more unique terms")
         
-        # Process unique DDX texts in batches
+        # Reuse codes paid for in earlier runs; only the rest goes to Azure
+        persistent_cache = TA4HCodeCache(logger=self.logger)
         ddx_codes_cache = {}
-        unique_ddx_list = list(unique_ddx_texts)
-        
+        for text in unique_ddx_texts:
+            codes = persistent_cache.get(text)
+            if codes is not None:
+                ddx_codes_cache[text] = codes
+        unique_ddx_list = sorted(text for text in unique_ddx_texts if text not in ddx_codes_cache)
+        cache_msg = (f"💾 TA4H cache ({persistent_cache.path if persistent_cache.enabled else 'off'}): "
+                     f"{len(ddx_codes_cache)} DDX terms reused, {len(unique_ddx_list)} sent to Azure")
+        print(cache_msg)
+        if self.logger:
+            self.logger.info(cache_msg)
+
         batch_size = 5  # Azure Text Analytics batch size limit (max 5 records)
-        
-        for i in range(0, len(unique_ddx_list), batch_size):
-            batch = unique_ddx_list[i:i+batch_size]
-            batch_num = i // batch_size + 1
-            total_batches = (len(unique_ddx_list) + batch_size - 1) // batch_size
-            
-            batch_msg = f"[{batch_num}/{total_batches}] Processing batch of {len(batch)} DDX terms..."
-            print(f"{batch_msg} ", end="", flush=True)
-            if self.logger:
-                self.logger.info(batch_msg)
-            
-            batch_results = self._get_medical_codes_for_texts(batch)
-            ddx_codes_cache.update(batch_results)
-            
-            print("✅ Done")
-        
+
+        try:
+            for i in range(0, len(unique_ddx_list), batch_size):
+                batch = unique_ddx_list[i:i+batch_size]
+                batch_num = i // batch_size + 1
+                total_batches = (len(unique_ddx_list) + batch_size - 1) // batch_size
+
+                batch_msg = f"[{batch_num}/{total_batches}] Processing batch of {len(batch)} DDX terms..."
+                print(f"{batch_msg} ", end="", flush=True)
+                if self.logger:
+                    self.logger.info(batch_msg)
+
+                batch_results = self._get_medical_codes_for_texts(batch)
+                ddx_codes_cache.update(batch_results)
+                for text in batch:
+                    if text in batch_results and text not in self._failed_texts:
+                        persistent_cache.put(text, batch_results[text])
+                if batch_num % 50 == 0:
+                    persistent_cache.save()
+
+                print("✅ Done")
+        finally:
+            persistent_cache.save()
+
         print("-" * 60)
         
             # Apply medical codes to all cases
