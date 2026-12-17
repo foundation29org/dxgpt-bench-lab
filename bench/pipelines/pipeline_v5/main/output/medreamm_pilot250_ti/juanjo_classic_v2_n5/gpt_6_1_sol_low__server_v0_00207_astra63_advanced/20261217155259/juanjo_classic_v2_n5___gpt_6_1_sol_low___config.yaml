@@ -1,0 +1,28 @@
+DATASET_PATH: bench/datasets/medreamm_pilot250_ti.json
+DXGPT_EMULATOR:
+  CANDIDATE_PROMPT_PATH: bench/candidate-prompts/juanjo_classic_v2_n5.txt
+  MODEL: gpt-6.1-sol
+  PARALLEL_WORKERS: 8
+  PARAMS:
+    reasoning_effort: low
+  TRANSLATE_CASE:
+    ENABLED: false
+EVALUATOR:
+  JUDGE_MAX_ATTEMPTS: 3
+  JUDGE_MODEL: gemini-3.8-flash
+  JUDGE_PARAMS:
+    max_tokens: 10000
+    temperature: 0.1
+    thinking_level: low
+  JUDGE_PROMPT_VERSION: graded_v3
+  PARALLEL_WORKERS: 8
+EXPERIMENT_DESCRIPTION: Listas de gpt-6.1-sol de la misma pasada que gpt-6.3-astra
+  en el análisis en profundidad (Server local 17-dic-2026) con imágenes, puntuadas
+  con el evaluador V5.
+EXPERIMENT_NAME: medreamm_pilot250_ti-gpt61sol-astrarun-v5
+MAIN:
+  SHOULD_EMULATE: false
+  SHOULD_EVALUATE: true
+  SHOULD_LABEL: true
+OUTPUT_TAG: server_v0_00207_astra63_advanced
+TIMESTAMP: '2026-12-17T15:54:02.225652'

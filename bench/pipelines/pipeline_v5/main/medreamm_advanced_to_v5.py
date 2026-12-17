@@ -13,16 +13,30 @@ Usa el dataset y el gold de medreamm_to_v5.py (bench/datasets/medreamm_pilot250_
 Uso (desde eval/): python bench/pipelines/pipeline_v5/main/medreamm_advanced_to_v5.py
 y después main.py --config con config_claudefable52_medreamm250_ti_adv.yaml y
 config_gpt61sol_medreamm250_ti_adv.yaml.
+
+Otra pasada con otro modelo en el modo avanzado (17-dic-2026, gpt-6.3-astra):
+  --run pilot250_astra63_advanced_TI_n5 --tag server_v0_00207_astra63_advanced
+  --advanced-model gpt-6.3-astra_low
+y después config_gpt63astra_medreamm250_ti_adv.yaml y config_gpt61sol_medreamm250_ti_adv_astrarun.yaml.
 """
+import argparse
 import json
 from pathlib import Path
 
+parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+parser.add_argument('--run', default='pilot250_fable52_advanced_TI_n5',
+                    help='Carpeta de bench/multimodal_beta/outputs con las respuestas.')
+parser.add_argument('--tag', default='server_v0_00200_advanced', help='OUTPUT_TAG de las configuraciones.')
+parser.add_argument('--advanced-model', default='claude-fable-5-2_low',
+                    help='Nombre del brazo del modo avanzado (modelo_esfuerzo).')
+args = parser.parse_args()
+
 EVAL = Path(__file__).resolve().parents[4]
-RUN = EVAL / 'bench' / 'multimodal_beta' / 'outputs' / 'pilot250_fable52_advanced_TI_n5'
+RUN = EVAL / 'bench' / 'multimodal_beta' / 'outputs' / args.run
 OUT_ROOT = EVAL / 'bench' / 'pipelines' / 'pipeline_v5' / 'main' / 'output'
 DATASET = EVAL / 'bench' / 'datasets' / 'medreamm_pilot250_ti.json'
 PROMPT = 'juanjo_classic_v2_n5'
-TAG = 'server_v0_00200_advanced'
+TAG = args.tag
 
 # Las partes de cada proceso se juntan en responses.jsonl (el último registro de cada
 # caso, prefiriendo los correctos: --resume añade líneas). Sin partes, se lee ese fichero.
@@ -59,7 +73,7 @@ def fable(r):
     return data, adv.get('duration_seconds')
 
 
-for model, pick in {'gpt-6.1-sol_low': sol, 'claude-fable-5-2_low': fable}.items():
+for model, pick in {'gpt-6.1-sol_low': sol, args.advanced_model: fable}.items():
     slug = model.replace('-', '_').replace('.', '_')
     out = OUT_ROOT / DATASET.stem / PROMPT / f'{slug}__{TAG}'
     out.mkdir(parents=True, exist_ok=True)

@@ -1184,6 +1184,75 @@ Server local igual que en la web:
   con imágenes) y 5,1 $ de Sol, sumados de los registros de coste del Server
   local. A esto se suman 0,23 $ de juez más el labeler.
 
+### Análisis en profundidad con gpt-6.3-astra en lugar de Fable (17-dic-2026)
+
+Los mismos 250 casos y el mismo flujo. La única diferencia: el segundo paso va a
+`gpt-6.3-astra` (despliegue GlobalStandard de `dxgptbot`), con el mismo prompt, las mismas
+imágenes y esfuerzo `low`. El Server era una copia temporal de `develop` (v0.00207). Detalle
+completo, repeticiones incluidas, en
+`bench/multimodal_beta/results/2026-12-17-medreamm-pilot250-t-plus-i-astra63-advanced.md`.
+
+| Listas | R@1 | R@3 | R@5 | Pos. media | Coste por caso |
+|---|---:|---:|---:|---:|---:|
+| gpt-6.3-astra, análisis en profundidad | 77,2 % | 84,8 % | **86,8 %** | 1,189 | **5,8 c$** |
+| Claude Fable 5.2 (12-nov) | **78,0 %** | **86,0 %** | 86,4 % | **1,134** | 10,4 c$ |
+| gpt-6.1-sol, pasada de Astra | 71,6 % | 79,6 % | 82,8 % | 1,261 | 1,7 c$ |
+
+- **Astra frente a Fable:** empate. R@1 19 / 21 (p = 0,88) y R@5 11 / 10.
+- **Astra frente al Sol de la misma pasada:** R@1 20 / 6 (p = 0,009) y R@5 14 / 4
+  (p = 0,031). La misma ventaja que tenía Fable.
+- **Espera:** mediana 28,9 s, p95 40,3 s y máximo 52,9 s. Son unos 8 s más que Fable en la
+  mediana.
+- **Fiabilidad:** 3 de 242 llamadas recibieron un 429 de Azure con cuatro procesos a la vez;
+  se repitieron.
+- **Coste real:** 14,53 $ de Astra y 4,32 $ de Sol, más 0,23 $ de juez. Astra cuenta las
+  imágenes con unos 2.150 tokens de entrada por caso, frente a los ~11.000 de Fable.
+- **Conclusión: Fable se queda.** Astra solo empata con Fable cuando el caso trae imágenes; sin
+  imágenes acierta lo mismo que gpt-6.1-sol (ver la sección siguiente).
+
+### `narrative_v2`: gpt-6.3-astra y gpt-6.2-sol (17-dic-2026)
+
+Los 300 casos con la misma configuración que la línea base v0.2, con los despliegues
+GlobalStandard de `dxgptbot`. Configuraciones `config_gpt63astra_low_n5_narrative_v2_v0_2.yaml` y
+`config_gpt62sol_low_n5_narrative_v2_v0_2.yaml`. Los dos están en la tabla de
+`docs/benchmark-report-v5.html` (`build_report.py`, `EXTRA_BASELINE`).
+
+| Modelo | R@1 casos reales | R@5 casos reales | R@1 total | s por caso | Coste por caso |
+|---|---:|---:|---:|---:|---:|
+| Claude Fable 5.2 low | **77,1 %** | **91,4 %** | **80,3 %** | 14,4 | 7,26 c$ |
+| gpt-6.3-astra low | 64,8 % | 86,2 % | 71,3 % | 29,9 | 4,30 c$ |
+| gpt-6.1-sol low | 64,8 % | 86,2 % | 71,3 % | 18,2 | 1,03 c$ |
+| gpt-6.2-sol low | 62,4 % | 85,7 % | 69,7 % | **10,5** | **0,78 c$** |
+
+- **Astra frente a Fable:** 8 / 34 en R@1 de casos reales (p < 0,001). Sin imágenes no sustituye
+  a Fable.
+- **Astra frente a 6.1 Sol:** 14 / 14.
+- **6.2 Sol frente a 6.1 Sol:** 14 / 19 (p = 0,49), dentro del ruido. Entre dos ejecuciones de 6.1
+  fue 10 / 8. Tarda unos 8 s menos y cuesta un 25 % menos, porque escribe menos tokens de salida.
+
+### Raras HPO v3: gpt-6.2-sol frente a gpt-6.1-sol (17-dic-2026)
+
+Los cuatro datasets de HPO v3 que corrió Fable (638 casos). Mismo prompt (`juanjo_classic_v2`),
+esfuerzo `low` y juez Gemini 3.8 Flash con `graded_v3` que las listas de 6.1. Configuraciones:
+`config_gpt62sol_low_<dataset>_hpo_v3.yaml`, salida en `gpt_6_2_sol_low`.
+
+| Dataset | Casos | R@1 6.2 | R@1 6.1 | 6.2 / 6.1 | p | R@5 6.2 | R@5 6.1 | 6.2 / 6.1 | p |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| LIRICAL | 370 | 44,1 % | 48,6 % | 18 / 35 | 0,03 | 60,3 % | 67,3 % | 12 / 38 | < 0,001 |
+| MyGene2 | 140 | 37,9 % | 57,1 % | 8 / 35 | < 0,001 | 59,3 % | 73,6 % | 5 / 25 | < 0,001 |
+| HMS | 88 | 52,3 % | 43,2 % | 9 / 1 | 0,02 | 64,8 % | 62,5 % | 4 / 2 | 0,69 |
+| MME | 40 | 50,0 % | 67,5 % | 0 / 7 | 0,02 | 65,0 % | 75,0 % | 0 / 4 | 0,13 |
+| **Total** | 638 | **44,2 %** | **50,9 %** | 35 / 78 | < 0,001 | **61,0 %** | **68,5 %** | 21 / 69 | < 0,001 |
+
+- **6.2 pierde en raras.** Da listas algo más cortas, 4,5 diagnósticos de media frente a 5,0. Eso
+  explica parte de la caída en R@5, pero no la de R@1.
+- **Coste y tiempo:** 0,68 c$ por caso y 10,8 s de mediana.
+- **Ahorro en producción:** gpt-6.1-sol hizo 65.871 diagnósticos en los 30 días hasta el 17-dic,
+  por 627 $. Fuente: Mongo `costtracking`, etapa `ai_call`, precios del código. Con el 24 % menos
+  de `narrative_v2` serían unos 150 $ al mes.
+- **Conclusión:** gpt-6.1-sol se queda. 150 $ al mes no compensan unos 7 puntos menos en R@1 en
+  raras.
+
 ## `narrative_v2` v0.2: 17 modelos más (11-nov-2026)
 
 Para la página /aboutus, misma configuración que la línea base oficial: los 300

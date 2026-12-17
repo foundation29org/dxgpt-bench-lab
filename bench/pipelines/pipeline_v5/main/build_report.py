@@ -143,7 +143,11 @@ EXTRA_BASELINE = [
     ('gem31lite', 'gemini_3_1_flash_lite_low_translated_en', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite low', '#67e8f9'),
     ('grok47', 'grok_4_7_low_translated_en', 'grok-4.7', 'grok-4.7 low', '#7c3aed'),
     ('grok46', 'grok_4_6_low_translated_en', 'grok-4.6', 'grok-4.6 low', '#a78bfa'),
+    ('astra63', 'gpt_6_3_astra_low_translated_en', 'gpt-6.3-astra', 'gpt-6.3-astra low', '#c026d3'),
+    ('sol62', 'gpt_6_2_sol_low_translated_en', 'gpt-6.2-sol', 'gpt-6.2-sol low', '#4f46e5'),
 ]
+# When each extra model joined the table: the 17 of 11-nov, and the two GPT models of December
+EXTRA_ADDED = {'astra63': '17-dic', 'sol62': '17-dic'}
 # List prices per 1M tokens (input, output), checked on 11-nov-2026 on the Anthropic, OpenAI, Google and xAI pricing
 # pages; gpt-5.6-terra and gpt-6.1-sol as in Server/services/costUtils.js. Gemini 4 doubles from 1-dec-2026 and
 # gemini-3.8-flash from 1-jan-2027. gemini-3.5-flash has no published price.
@@ -152,7 +156,9 @@ LIST_PRICES = {'claude-fable-5-2': (8.0, 40.0), 'claude-opus-5-5': (4.0, 20.0), 
                'gpt-6.1-terra': (1.0, 5.0), 'gpt-5.4-mini': (0.75, 4.5), 'gpt-5.4': (2.5, 15.0), 'gpt-5.6-luna': (0.2, 1.2),
                'gpt-4o': (2.5, 10.0), 'o3-dxgpt': (2.0, 8.0), 'gemini-4-carbon': (2.0, 10.0), 'gemini-4-argon': (2.0, 10.0),
                'gemini-3.8-flash': (0.75, 3.75), 'gemini-3.1-flash-lite': (0.25, 1.5), 'gemini-3.1-pro-preview': (2.0, 12.0),
-               'grok-4.7': (2.0, 6.0), 'grok-4.6': (2.0, 6.0)}
+               'grok-4.7': (2.0, 6.0), 'grok-4.6': (2.0, 6.0),
+               # GlobalStandard on Azure, from Microsoft's announcements (not yet in the retail prices API on 17-dec-2026)
+               'gpt-6.3-astra': (8.0, 40.0), 'gpt-6.2-sol': (2.0, 10.0)}
 # Mean tokens per case for the models whose emulator.log has no token counts (Gemini, grok): 20 live cases, same prompt
 TOKEN_SAMPLE = os.path.join(OUTPUT_ROOT, 'narrative_v2', 'token_sample_2026-11-11.json')
 # MedReaMM pilot250 T+I re-scored with the V5 evaluator (11-nov-2026): same lists as MEDREAMM sol5 / terra5
@@ -164,6 +170,12 @@ MEDREAMM_ADV = {'fable_adv': 'claude_fable_5_2_low__server_v0_00200_advanced', '
 MEDREAMM_ADV_RUN = 'pilot250_fable52_advanced_TI_n5'
 # Coste real de la pasada, sumado de los registros de coste del Server local (logs del 12-nov)
 MEDREAMM_ADV_COST = {'fable_adv': (25.706, 246), 'sol_adv': (5.064, 249)}
+# gpt-6.3-astra en lugar de Fable en el modo avanzado (17-dic-2026): mismo flujo con una copia temporal de develop
+# (v0.00207); coste real sumado del uso que devolvió Azure en cada llamada (8 / 40 $ Astra, 2 / 10 $ Sol por millón)
+MEDREAMM_ASTRA_ADV = {'astra_adv': 'gpt_6_3_astra_low__server_v0_00207_astra63_advanced',
+                      'sol_astra': 'gpt_6_1_sol_low__server_v0_00207_astra63_advanced'}
+MEDREAMM_ASTRA_ADV_RUN = 'pilot250_astra63_advanced_TI_n5'
+MEDREAMM_ASTRA_ADV_COST = {'astra_adv': (14.53, 249), 'sol_astra': (4.32, 252)}
 # HPO v3 (10-nov-2026): same Terra and Sol lists, Gemini 3.8 Flash with graded_v3
 HPO_V3_TAG = '__judge_gemini_3_8_flash'
 # Claude Fable 5.2 low on the four smaller HPO v3 datasets (13-nov-2026): full run with the same
@@ -171,6 +183,11 @@ HPO_V3_TAG = '__judge_gemini_3_8_flash'
 FABLE_HPO_FOLDER = 'claude_fable_5_2_low'
 FABLE_HPO = ['lirical_hpo', 'mygene2_hpo', 'hms_hpo', 'mme_hpo']
 FABLE_PRICE = (8.0, 40.0)
+# gpt-6.2-sol low on the same four HPO v3 datasets (17-dec-2026), against the gpt-6.1-sol lists of the v3 scoring
+SOL62_HPO_FOLDER = 'gpt_6_2_sol_low'
+# Production gpt-6.1-sol diagnose calls, 30 days to 17-dec-2026 (Mongo costtracking, ai_call stage, code prices 2 / 10 $):
+# calls, cost in USD, mean input and output tokens, mean seconds per call
+PROD_SOL_30D = {'calls': 65871, 'cost': 626.52, 'input': 816, 'output': 788, 'seconds': 15.4}
 BASELINE_PRICES = {'gpt-6.1-sol': (2.0, 10.0), 'gpt-5.6-terra': (2.0, 12.0), 'gpt-5.4-mini': (0.75, 4.5), 'claude-opus-5': (5.0, 25.0)}
 # Same lists graded with graded_v3 by Gemini 3.8 Flash: the bridge before Google retires 2.5 Pro on 1-dec-2026
 FLASH_V3_TAG = '__judge_gemini_3_8_flash_graded_v3'
@@ -607,14 +624,15 @@ def medreamm_positions(folder):
 def medreamm_advanced(sol_3nov):
     """Fable 5.2 en el modo avanzado (12-nov) frente a Sol de la misma pasada y al del 3-nov, con V5."""
     pos, judge_cost = {}, 0.0
-    for key, folder in MEDREAMM_ADV.items():
+    for key, folder in {**MEDREAMM_ADV, **MEDREAMM_ASTRA_ADV}.items():
         run = finished_run(os.path.join(MEDREAMM_V5_DIR, folder))
         if not run:
             continue
         pos[key] = {i: position(c['eval_details'].get('final_resolution'))
                     for i, c in load_details(os.path.join(run, 'evaluation_details.txt')).items()}
-        with open(os.path.join(run, 'summary.json'), 'r', encoding='utf-8') as f:
-            judge_cost += json.load(f)['judge'].get('estimated_cost_usd') or 0
+        if key in MEDREAMM_ADV:  # the paragraph quotes the judge cost of the Fable pass only
+            with open(os.path.join(run, 'summary.json'), 'r', encoding='utf-8') as f:
+                judge_cost += json.load(f)['judge'].get('estimated_cost_usd') or 0
     if 'fable_adv' not in pos:
         return None
     responses = os.path.join(MEDREAMM_DIR, MEDREAMM_ADV_RUN, 'responses.jsonl')
@@ -625,18 +643,29 @@ def medreamm_advanced(sol_3nov):
     with open(responses, encoding='utf-8') as f:
         rows = [json.loads(line) for line in f if line.strip()]
     adv = sorted(r['advanced']['duration_seconds'] for r in rows if (r.get('advanced') or {}).get('status') == 'success')
+    astra_wait = None
+    astra_responses = os.path.join(MEDREAMM_DIR, MEDREAMM_ASTRA_ADV_RUN, 'responses.jsonl')
+    if 'astra_adv' in pos and os.path.isfile(astra_responses):
+        with open(astra_responses, encoding='utf-8') as f:
+            waits = sorted(r['advanced']['duration_seconds'] for r in map(json.loads, f)
+                           if (r.get('advanced') or {}).get('status') == 'success')
+        astra_wait = {'median': statistics.median(waits), 'p95': waits[min(len(waits) - 1, int(0.95 * len(waits)))],
+                      'max': waits[-1], 'n': len(waits)}
     first = sorted(r['duration_seconds'] - ((r.get('advanced') or {}).get('duration_seconds') or 0) for r in rows)
     pct_of = lambda v, p: v[min(len(v) - 1, int(p * len(v)))]
     result = {
         'n': len(ids), 'judgeCost': round(judge_cost, 2),
         **{key: metrics([pos[key][i] for i in ids]) for key in pos},
         'pairs': {f'{a}|{b}': {'r1': paired(pos[a], pos[b], ids, 1), 'r5': paired(pos[a], pos[b], ids, 5)}
-                  for a, b in (('fable_adv', 'sol5'), ('fable_adv', 'sol_adv'), ('sol_adv', 'sol5')) if a in pos and b in pos},
+                  for a, b in (('fable_adv', 'sol5'), ('fable_adv', 'sol_adv'), ('sol_adv', 'sol5'), ('astra_adv', 'fable_adv'),
+                               ('astra_adv', 'sol_astra'), ('sol_astra', 'sol_adv')) if a in pos and b in pos},
         'wait': {'median': statistics.median(adv), 'p95': pct_of(adv, 0.95), 'max': adv[-1], 'n': len(adv)},
         'firstStep': {'median': statistics.median(first), 'p95': pct_of(first, 0.95)},
         'skipped': sum(1 for r in rows if (r.get('advanced') or {}).get('status') == 'skipped'),
         'anonymized': sum(1 for r in rows if (r.get('advanced') or {}).get('used_anonymized_text')),
-        'cost': {key: {'total': total, 'perCase': total / n} for key, (total, n) in MEDREAMM_ADV_COST.items()},
+        'cost': {key: {'total': total, 'perCase': total / n}
+                 for key, (total, n) in {**MEDREAMM_ADV_COST, **MEDREAMM_ASTRA_ADV_COST}.items()},
+        'astraWait': astra_wait,
     }
     return result
 
@@ -875,6 +904,7 @@ def narrative_extra():
     if not all(base.values()):
         return None
     sol = base['sol61']['strict']
+    fable = baseline_strict('claude_fable_5_2_low_translated_en')
     rows, pending = [], []
     for mid, folder, model, name, color in EXTRA_BASELINE:
         r = baseline_strict(folder)
@@ -890,7 +920,8 @@ def narrative_extra():
             'latency': round(statistics.median(c['emulator_time_seconds'] for c in r['labeled'] if c.get('emulator_time_seconds')), 1),
             'genCost': cost, 'costSource': source,
             'judgeCost': r['judge'].get('estimated_cost_usd') or 0, 'judgeFailed': r['judge'].get('failed_calls', 0),
-            'vsSol': paired(strict, sol, validated, 1)})
+            'vsSol': paired(strict, sol, validated, 1),
+            'vsFable': paired(strict, fable['strict'], validated, 1) if fable and mid != 'fable52' else None})
     return {'models': rows, 'pending': pending,
             'baselineVsSol': {mid: paired(b['strict'], sol, validated, 1) for mid, b in base.items() if mid != 'sol61'},
             'baselineCost': {mid: list_cost(base[mid]['path'], model) for mid, _, model, *_ in MODELS}}
@@ -960,6 +991,29 @@ def hpo_v3_fable():
     cost = (tokens[0] * FABLE_PRICE[0] + tokens[1] * FABLE_PRICE[1]) / 1e6
     return {'rows': rows, 'total': total, 'options': statistics.median(lengths), 'cost': round(cost, 2),
             'perCase': cost / len(lengths), 'judgeCost': round(judge_cost, 2)}
+
+
+def sol62_vs_sol61():
+    """gpt-6.2-sol low against gpt-6.1-sol low on the four HPO v3 datasets Fable ran, same prompt and judge."""
+    labels = {key: label for key, label, _ in HPO}
+    rows, every = [], {'sol': {}, 'sol62': {}}
+    for key in FABLE_HPO:
+        root = os.path.join(OUTPUT_ROOT, f'{key}_v3', 'juanjo_classic_v2')
+        runs = {'sol': finished_run(os.path.join(root, HPO_FOLDERS['sol'] + HPO_V3_TAG)),
+                'sol62': finished_run(os.path.join(root, SOL62_HPO_FOLDER))}
+        if not all(runs.values()):
+            return None
+        details = {m: load_details(os.path.join(r, 'evaluation_details.txt')) for m, r in runs.items()}
+        ids = sorted(set(details['sol']) & set(details['sol62']))
+        pos = {m: {i: strict_position(details[m][i], False) for i in ids} for m in runs}
+        for m in runs:
+            every[m].update({f'{key}:{i}': v for i, v in pos[m].items()})
+        rows.append({'label': labels[key], 'n': len(ids), **{m: metrics(list(pos[m].values())) for m in runs},
+                     'r1': paired(pos['sol62'], pos['sol'], ids, 1), 'r5': paired(pos['sol62'], pos['sol'], ids, 5)})
+    keys = list(every['sol'])
+    total = {'label': 'Total', 'n': len(keys), **{m: metrics([every[m][k] for k in keys]) for m in every},
+             'r1': paired(every['sol62'], every['sol'], keys, 1), 'r5': paired(every['sol62'], every['sol'], keys, 5)}
+    return {'rows': rows, 'total': total}
 
 
 def hpo_sermas():
@@ -1252,6 +1306,7 @@ def collect():
     data['extra'] = narrative_extra()
     data['hpoV3'] = hpo_v3()
     data['hpoV3Fable'] = hpo_v3_fable()
+    data['sol62'] = sol62_vs_sol61()
 
     data['hpoTotal'] = {'label': 'Total', 'nOriginal': sum(r['nOriginal'] for r in data['hpo']),
                         'n': len(totals['v4']), 'nClinical': sum(r['nClinical'] for r in data['hpo']),
@@ -2040,8 +2095,10 @@ def medreamm_section(data):
         fs = pr['fable_adv|sol5']
         same = pr.get('fable_adv|sol_adv')
         cost = adv['cost']
-        adv_names = [('fable_adv', 'Claude Fable 5.2, análisis en profundidad (12-nov)', f'{num(cost["fable_adv"]["perCase"] * 100, 1)} c$'),
-                     ('sol_adv', 'gpt-6.1-sol, misma pasada (12-nov)', f'{num(cost["sol_adv"]["perCase"] * 100, 1)} c$'),
+        adv_names = [('astra_adv', 'gpt-6.3-astra, análisis en profundidad (17-dic)', f'{num(cost["astra_adv"]["perCase"] * 100, 1)} c$'),
+                     ('fable_adv', 'Claude Fable 5.2, análisis en profundidad (12-nov)', f'{num(cost["fable_adv"]["perCase"] * 100, 1)} c$'),
+                     ('sol_astra', 'gpt-6.1-sol, pasada de Astra (17-dic)', f'{num(cost["sol_astra"]["perCase"] * 100, 1)} c$'),
+                     ('sol_adv', 'gpt-6.1-sol, pasada de Fable (12-nov)', f'{num(cost["sol_adv"]["perCase"] * 100, 1)} c$'),
                      ('sol5', 'gpt-6.1-sol (3-nov)', '—')]
         adv_rows = '\n'.join(
             f'<tr><td>{name}</td><td>{pct(adv[key]["r1"])}</td><td>{pct(adv[key]["r3"])}</td><td>{pct(adv[key]["r5"])}</td>'
@@ -2050,8 +2107,30 @@ def medreamm_section(data):
         same_text = (f' Frente al Sol de la misma pasada, {same["r1"]["wins"]} / {same["r1"]["losses"]} en P1 ({p_text(same["r1"]["p"])})'
                      f' y {same["r5"]["wins"]} / {same["r5"]["losses"]} en R@5 ({p_text(same["r5"]["p"])}).'
                      if same else ' El Sol de la misma pasada aún no está puntuado.')
+        astra_text = ''
+        af, asol = pr.get('astra_adv|fable_adv'), pr.get('astra_adv|sol_astra')
+        aw = adv.get('astraWait')
+        if af and asol and aw:
+            astra_text = f'''
+    <div class="callout callout-info">
+      <strong>gpt-6.3-astra en lugar de Fable (17-dic).</strong> Mismo flujo y mismos casos con una copia de <code>develop</code>
+      (v0.00207) en la que el análisis en profundidad llama al despliegue <code>gpt-6.3-astra</code> de <code>dxgptbot</code>
+      (GlobalStandard), con el mismo prompt, las mismas imágenes y esfuerzo <code>low</code>. <strong>Empata con Fable:</strong>
+      {pct(adv["astra_adv"]["r1"])} frente a {pct(adv["fable_adv"]["r1"])} en P1 ({af["r1"]["wins"]} / {af["r1"]["losses"]},
+      {p_text(af["r1"]["p"])}) y {pct(adv["astra_adv"]["r5"])} frente a {pct(adv["fable_adv"]["r5"])} en R@5
+      ({af["r5"]["wins"]} / {af["r5"]["losses"]}, {p_text(af["r5"]["p"])}). Frente al Sol de su pasada,
+      {asol["r1"]["wins"]} / {asol["r1"]["losses"]} en P1 ({p_text(asol["r1"]["p"])}): la misma ventaja que Fable.
+      <strong>Cuesta {num(cost["astra_adv"]["perCase"] * 100, 1)} c$ por caso frente a {num(cost["fable_adv"]["perCase"] * 100, 1)} c$
+      de Fable</strong>, con el mismo precio por token: cuenta las imágenes con unos 2.150 tokens de entrada por caso, frente a
+      unos 11.000 de Fable. Tarda más: mediana {num(aw["median"], 1)} s, p95 {num(aw["p95"], 1)} s y máximo {num(aw["max"], 1)} s.
+      3 de 242 llamadas recibieron un 429 de Azure con cuatro procesos a la vez y se repitieron; 6 casos que el filtro previo de
+      <code>develop</code> tomó por faltos de datos se repitieron con el diagnóstico forzado, para que Astra recibiera lo mismo que Fable.
+      Respuestas: <code>bench/multimodal_beta/outputs/{MEDREAMM_ASTRA_ADV_RUN}</code>.
+      <br><strong>Conclusión: Fable se queda.</strong> Astra solo empata con Fable cuando el caso trae imágenes; sin imágenes
+      (<code>narrative_v2</code>, más abajo) acierta lo mismo que gpt-6.1-sol, unos 12 puntos menos que Fable en P1.
+    </div>'''
         adv_block = f'''
-    <h3>Análisis en profundidad: Claude Fable 5.2 con imágenes (12-nov)</h3>
+    <h3>Análisis en profundidad con imágenes: Claude Fable 5.2 (12-nov) y gpt-6.3-astra (17-dic)</h3>
     <div class="callout callout-info">
       Los mismos {adv["n"]} casos por el Server local como en la web: primero <code>/medical/analyze</code> con Sol, que sube las
       imágenes, y después <code>/diagnose</code> con el análisis en profundidad (<code>advanced</code>), con la misma subida y el texto que manda la web
@@ -2064,7 +2143,7 @@ def medreamm_section(data):
       {num(adv["wait"]["max"], 1)} s. Coste real de la pasada: {num(cost["fable_adv"]["total"], 1)} $ de Fable y
       {num(cost["sol_adv"]["total"], 1)} $ de Sol; juez ≈ {num(adv["judgeCost"], 2)} $.
       Respuestas: <code>bench/multimodal_beta/outputs/{MEDREAMM_ADV_RUN}</code>; conversión: <code>medreamm_advanced_to_v5.py</code>.
-    </div>
+    </div>{astra_text}
     <div class="table-scroll">
     <table class="num">
       <thead><tr><th>Listas</th><th>R@1</th><th>R@3</th><th>R@5</th><th>Pos. media</th><th>Coste por caso</th></tr></thead>
@@ -2102,7 +2181,7 @@ def medreamm_section(data):
     <h3>Evaluación original (evaluador V4, 3-nov)</h3>'''
     return f'''
   <div class="section">
-    <div class="section-title">Con imágenes · MedReaMM: Fable 5.2 (análisis en profundidad), gpt-6.1-sol y Terra 5.6</div>{adv_block}{v5_block}
+    <div class="section-title">Con imágenes · MedReaMM: Fable 5.2 y gpt-6.3-astra (análisis en profundidad), gpt-6.1-sol y Terra 5.6</div>{adv_block}{v5_block}
     <div class="callout callout-info">
       {s["n"]} casos de MedReaMM con texto e imágenes, gold ICD-11 del propio dataset y el evaluador estricto de V4 (juez Gemini 2.5 Pro),
       no el de <code>narrative_v2</code>: estas cifras no se comparan con las de arriba. Las dos ejecuciones del 3-nov pasan por el Server en
@@ -2499,7 +2578,8 @@ def extra_section(data):
         return ''
     base = [{**m, 'added': '4/6-nov', 'vsSol': s['baselineVsSol'].get(m['id']), 'genCost': s['baselineCost'][m['id']][0],
              'costSource': s['baselineCost'][m['id']][1]} for m in b['models']]
-    models = sorted(base + [{**m, 'added': '11-nov'} for m in s['models']], key=lambda m: -m['groups']['realcases']['r1'])
+    models = sorted(base + [{**m, 'added': EXTRA_ADDED.get(m['id'], '11-nov')} for m in s['models']],
+                    key=lambda m: -m['groups']['realcases']['r1'])
     sol = next(m for m in models if m['id'] == 'sol61')
 
     def vs(m):
@@ -2547,16 +2627,34 @@ def extra_section(data):
     judge = sum(m['judgeCost'] for m in s['models'])
     failed = sum(m['judgeFailed'] for m in s['models'])
     pending = f' Sin terminar: {", ".join(s["pending"])}.' if s['pending'] else ''
+    by_id = {m['id']: m for m in models}
+    december = ''
+    if all(k in by_id for k in ('astra63', 'sol62', 'fable52')):
+        a, s62, fb = by_id['astra63'], by_id['sol62'], by_id['fable52']
+        flat = lambda v: f'{v["wins"]} / {v["losses"]}, {p_text(v["p"])}'
+        december = (
+            f'<br><strong>17-dic · gpt-6.3-astra y gpt-6.2-sol</strong> (despliegues GlobalStandard de <code>dxgptbot</code>). '
+            f'<strong>Astra no alcanza a Fable sin imágenes:</strong> {pct(a["groups"]["realcases"]["r1"])} frente a '
+            f'{pct(fb["groups"]["realcases"]["r1"])} en casos reales ({a["vsFable"]["wins"]} / {a["vsFable"]["losses"]}, '
+            f'{p_text(a["vsFable"]["p"])}); acierta lo mismo que gpt-6.1-sol ({flat(a["vsSol"])}), tarda {num(a["latency"])} s por caso '
+            f'y cuesta {cents(a["genCost"])}, frente a {num(fb["latency"])} s y {cents(fb["genCost"])} de Fable. Con imágenes sí '
+            'empata con Fable (ver «Con imágenes · MedReaMM»). '
+            f'<strong>gpt-6.2-sol no mejora a gpt-6.1-sol:</strong> {pct(s62["groups"]["realcases"]["r1"])} frente a '
+            f'{pct(sol["groups"]["realcases"]["r1"])} ({flat(s62["vsSol"])}; entre dos ejecuciones de 6.1 la diferencia fue 10 / 8), '
+            f'pero tarda {num(s62["latency"])} s frente a {num(sol["latency"])} s y cuesta {cents(s62["genCost"])} frente a '
+            f'{cents(sol["genCost"])}: escribe menos tokens de salida. En raras HPO v3 pierde con claridad '
+            '(ver «gpt-6.2-sol frente a gpt-6.1-sol»).')
     return f'''
   <div class="section">
-    <div class="section-title"><code>narrative_v2</code> v0.2 · {len(s["models"])} modelos más (11-nov)</div>
+    <div class="section-title"><code>narrative_v2</code> v0.2 · {len(s["models"])} modelos más (11-nov y 17-dic)</div>
     <div class="callout callout-info">
-      Para la página /aboutus se añaden {len(s["models"])} modelos con la misma configuración que la línea base: los mismos
+      Se añaden {len(s["models"])} modelos (los del 11-nov, para la página /aboutus; los del 17-dic, como candidatos a sustituir a
+      Fable y a Sol) con la misma configuración que la línea base: los mismos
       {b["total"]} casos, el prompt «5», la traducción de <code>urg</code> al inglés y el juez Gemini 3.8 Flash con
       <code>graded_v3</code> y la caché de notas compartida. Claude y grok van por las API de Anthropic y xAI; el resto, por Azure
       OpenAI y la API de Gemini. La comparación es con gpt-6.1-sol low, el modelo de diagnóstico, en los {b["n"]} casos reales.
       <br>{lead}
-      <br>No se separan de Sol: {", ".join(ties)}. Quedan por debajo (p &lt; 0,05): {", ".join(behind)}.{pending}
+      <br>No se separan de Sol: {", ".join(ties)}. Quedan por debajo (p &lt; 0,05): {", ".join(behind)}.{pending}{december}
     </div>
     <div class="table-scroll">
     <table class="num">
@@ -2680,6 +2778,57 @@ def hpo_v3_fable_section(data):
       <code>config_claudefable52_low_&lt;dataset&gt;_hpo_v3.yaml</code>.</p>
   </div>
 '''
+
+
+def sol62_section(data):
+    """gpt-6.2-sol as a replacement for gpt-6.1-sol: narrative_v2, rare HPO v3 and what it would save in production."""
+    h, ex = data.get('sol62'), data.get('extra')
+    if not h or not ex:
+        return ''
+    s62 = next((m for m in ex['models'] if m['id'] == 'sol62'), None)
+    base = data.get('baseline') or {}
+    sol = next((m for m in base.get('models', []) if m['id'] == 'sol61'), None)
+    if not s62 or not sol:
+        return ''
+    sol_cost = ex['baselineCost']['sol61'][0]
+    t = h['total']
+    saving = 1 - s62['genCost'] / sol_cost
+    prod = PROD_SOL_30D
+    rows = '\n'.join(
+        f'<tr{" class=\"group-row\"" if r is t else ""}><td>{r["label"]}</td><td>{thousands(r["n"])}</td>'
+        f'<td>{pct(r["sol62"]["r1"])}</td><td>{pct(r["sol"]["r1"])}</td><td>{r["r1"]["wins"]} / {r["r1"]["losses"]}</td><td>{p_value(r["r1"]["p"])}</td>'
+        f'<td>{pct(r["sol62"]["r5"])}</td><td>{pct(r["sol"]["r5"])}</td><td>{r["r5"]["wins"]} / {r["r5"]["losses"]}</td><td>{p_value(r["r5"]["p"])}</td></tr>'
+        for r in h['rows'] + [t])
+    return f"""
+  <div class="section">
+    <div class="section-title">gpt-6.2-sol frente a gpt-6.1-sol · candidato a modelo de diagnóstico (17-dic)</div>
+    <div class="callout callout-info">
+      gpt-6.2-sol (GA 17-nov, mismo precio por token que 6.1) con el despliegue GlobalStandard de <code>dxgptbot</code>, el mismo
+      prompt, esfuerzo <code>low</code> y el mismo juez que las listas de 6.1. <strong>No sustituye a 6.1: pierde en raras.</strong>
+      En los cuatro datasets de HPO v3 que corrió Fable ({thousands(t["n"])} casos) acierta en P1 el {pct(t["sol62"]["r1"])} frente al
+      {pct(t["sol"]["r1"])} de 6.1 ({t["r1"]["wins"]} / {t["r1"]["losses"]}, {p_text(t["r1"]["p"])}) y en R@5 el {pct(t["sol62"]["r5"])}
+      frente al {pct(t["sol"]["r5"])} ({t["r5"]["wins"]} / {t["r5"]["losses"]}, {p_text(t["r5"]["p"])}). Da listas algo más cortas
+      (4,5 diagnósticos de media frente a 5,0), lo que explica parte de la caída en R@5, pero no la de P1.
+      En <code>narrative_v2</code> empata: {pct(s62["groups"]["realcases"]["r1"])} frente a {pct(sol["groups"]["realcases"]["r1"])} en casos
+      reales ({s62["vsSol"]["wins"]} / {s62["vsSol"]["losses"]}, {p_text(s62["vsSol"]["p"])}).
+      <br>A cambio es más rápido y más barato: {num(s62["latency"])} s por caso frente a {num(sol["latency"])} s en <code>narrative_v2</code>, y
+      {cents(s62["genCost"])} frente a {cents(sol_cost)} ({num(100 * saving, 0)} % menos), porque escribe menos tokens de salida.
+      En producción, gpt-6.1-sol hizo {thousands(prod["calls"])} diagnósticos en los 30 días hasta el 17-dic, por
+      {num(prod["cost"], 0)} $ ({num(prod["seconds"])} s de media por llamada; <code>costtracking</code>, precios del código).
+      Con ese ahorro serían unos {num(prod["cost"] * saving, 0)} $ al mes: no compensan unos 7 puntos menos en P1 en raras.
+      Configuraciones: <code>config_gpt62sol_low_n5_narrative_v2_v0_2.yaml</code> y <code>config_gpt62sol_low_&lt;dataset&gt;_hpo_v3.yaml</code>.
+    </div>
+    <div class="table-scroll">
+    <table class="num">
+      <thead><tr><th>Dataset</th><th>Casos</th><th>R@1 6.2</th><th>R@1 6.1</th><th>6.2 / 6.1</th><th>p</th>
+        <th>R@5 6.2</th><th>R@5 6.1</th><th>6.2 / 6.1</th><th>p</th></tr></thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table>
+    </div>
+  </div>
+"""
 
 
 def build_html(data):
@@ -2970,7 +3119,7 @@ def build_html(data):
 {judges_section(data)}
 {graded_v3_section(data)}
 {hpo_v3_section(data)}
-{hpo_v3_fable_section(data)}
+{hpo_v3_fable_section(data)}{sol62_section(data)}
   <div class="section">
     <div class="section-title">Raras HPO v2 · Terra 5.6 low · 3.006 casos</div>
     <div class="callout callout-info">
