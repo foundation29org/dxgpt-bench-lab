@@ -1180,7 +1180,7 @@ Server local igual que en la web:
 - **Listas vacías:** en 3 casos Sol no devolvió lista, porque el filtro previo
   los toma por pregunta o con datos insuficientes. Como la web no ofrece el
   análisis en profundidad en ese caso, cuentan como fallo en los dos brazos.
-- **Coste real:** 25,7 $ de Fable (10,4 c$ por caso; unos 11k tokens de entrada
+- **Coste real:** 25,7 $ de Fable (10,4 c$ por caso; unos 4.400 tokens de entrada
   con imágenes) y 5,1 $ de Sol, sumados de los registros de coste del Server
   local. A esto se suman 0,23 $ de juez más el labeler.
 
@@ -1206,9 +1206,28 @@ completo, repeticiones incluidas, en
 - **Fiabilidad:** 3 de 242 llamadas recibieron un 429 de Azure con cuatro procesos a la vez;
   se repitieron.
 - **Coste real:** 14,53 $ de Astra y 4,32 $ de Sol, más 0,23 $ de juez. Astra cuenta las
-  imágenes con unos 2.150 tokens de entrada por caso, frente a los ~11.000 de Fable.
-- **Conclusión: Fable se queda.** Astra solo empata con Fable cuando el caso trae imágenes; sin
+  imágenes con unos 2.150 tokens de entrada por caso, frente a los ~4.400 de Fable, y escribe
+  menos (unos 1.030 de salida frente a 1.670).
+- **Conclusión: Astra no sustituye a Fable.** Astra solo empata con Fable cuando el caso trae imágenes; sin
   imágenes acierta lo mismo que gpt-6.1-sol (ver la sección siguiente).
+
+### Análisis en profundidad con Claude Opus 5.6 en lugar de Fable (23-dic-2026)
+
+Los mismos 250 casos y el mismo flujo, con el despliegue `claude-opus-5-6` de `dxgptbot` y una copia
+temporal de `develop` (v0.00209). Detalle en
+`bench/multimodal_beta/results/2026-12-23-medreamm-pilot250-t-plus-i-opus56-advanced.md`.
+
+| Listas | R@1 | R@3 | R@5 | Pos. media | Coste por caso |
+|---|---:|---:|---:|---:|---:|
+| Claude Opus 5.6, análisis en profundidad | **79,2 %** | **86,8 %** | **88,0 %** | 1,164 | **6,2 c$** |
+| Claude Fable 5.2 (12-nov) | 78,0 % | 86,0 % | 86,4 % | **1,134** | 10,4 c$ |
+| gpt-6.1-sol, pasada de Opus 5.6 | 70,4 % | 79,2 % | 82,8 % | 1,319 | 1,7 c$ |
+
+- **Frente a Fable:** empate. R@1 18 / 15 (p = 0,73) y R@5 11 / 7 (p = 0,48).
+- **Frente al Sol de la misma pasada:** R@1 36 / 14 (p = 0,003) y R@5 21 / 8 (p = 0,024).
+- **Espera:** mediana 21,6 s y p95 27,2 s, frente a 20,6 y 24,5 s de Fable. Ninguna llamada falló.
+- **Coste real:** 15,51 $ de Opus 5.6 y 4,30 $ de Sol, más 0,24 $ de juez.
+- **Conclusión: Opus 5.6 puede sustituir a Fable en el análisis en profundidad.**
 
 ### `narrative_v2`: gpt-6.3-astra y gpt-6.2-sol (17-dic-2026)
 
@@ -1229,6 +1248,35 @@ GlobalStandard de `dxgptbot`. Configuraciones `config_gpt63astra_low_n5_narrativ
 - **Astra frente a 6.1 Sol:** 14 / 14.
 - **6.2 Sol frente a 6.1 Sol:** 14 / 19 (p = 0,49), dentro del ruido. Entre dos ejecuciones de 6.1
   fue 10 / 8. Tarda unos 8 s menos y cuesta un 25 % menos, porque escribe menos tokens de salida.
+
+### `narrative_v2`: Claude Opus 5.6 como sustituto de Fable (22-dic-2026)
+
+Los 300 casos con la misma configuración, por la API de Anthropic
+(`config_claude_opus56_low_n5_narrative_v2_v0_2.yaml`).
+
+| Modelo | R@1 casos reales | R@5 casos reales | R@1 total | s por caso | Coste por caso |
+|---|---:|---:|---:|---:|---:|
+| Claude Fable 5.2 low | **77,1 %** | **91,4 %** | **80,3 %** | 14,4 | 7,26 c$ |
+| Claude Opus 5.6 low | 73,3 % | 85,7 % | 78,3 % | 15,0 | 4,67 c$ |
+| Claude Opus 5.5 low | 66,2 % | 85,2 % | 72,0 % | 12,8 | 3,29 c$ |
+| gpt-6.1-sol low | 64,8 % | 86,2 % | 71,3 % | 18,2 | 1,03 c$ |
+
+- **Frente a Fable:** R@1 6 / 14 (p = 0,115), sin llegar a ser concluyente; R@5 3 / 15 (p = 0,008), peor.
+- **Frente a Opus 5.5:** R@1 24 / 9 (p = 0,014); R@5 15 / 14.
+- **Frente a 6.1 Sol:** R@1 29 / 11 (p = 0,006); R@5 13 / 14.
+- **Coste:** la mitad por token que Fable, pero escribe unos 2.150 tokens de salida por caso frente a
+  1.626, así que ahorra un 36 %. La pasada costó 14,0 $, más 0,13 $ de juez.
+- **Posible contaminación:** su corte de entrenamiento es octubre de 2026 (el de Fable, junio), y los
+  casos `live` son de julio a octubre. En `urg`, que nunca han sido públicos: R@1 68,3 % frente al
+  71,7 % de Fable y R@5 85,0 % frente al 93,3 %.
+- **Lectura caso a caso (23-dic):** la diferencia en R@5 es sobre todo de redacción. En 14 de los 15
+  casos que solo acierta Fable, Opus 5.6 nombra la enfermedad, pero como «A o B» o con otro nombre, y
+  `graded_v3` no da por buena una disyunción. Lleva «or» el 30 % de sus opciones, frente al 20 % de
+  Fable y el 3 % de Sol. Si valen también los diagnósticos emparentados (laxo), Fable y Opus 5.6 quedan
+  en 87,1 % y 84,8 % en R@1 (10 / 5, p = 0,30), 95,7 % y 96,2 % en R@3, y 98,1 % y 98,6 % en R@5.
+- **Conclusión: Opus 5.6 puede sustituir a Fable en el análisis en profundidad.** Con imágenes también
+  empatan (23-dic, más arriba). La primera conclusión, «Fable se queda», se apoyaba solo en el R@5
+  estricto. Raras HPO no se ha medido con Opus 5.6.
 
 ### Raras HPO v3: gpt-6.2-sol frente a gpt-6.1-sol (17-dic-2026)
 
