@@ -59,7 +59,7 @@ es si mantiene la ventaja con imágenes y por el camino real del Server.
   - mediana 20,6 s, p95 24,5 s y máximo 42,1 s;
   - el primer paso (Sol, con la subida) tardó 33,8 s de mediana.
 - **Coste real, sumado de los registros de coste del Server local:**
-  - Fable: 25,7 $ (10,4 c$ por caso; unos 11k tokens de entrada con imágenes);
+  - Fable: 25,7 $ (10,4 c$ por caso; unos 4.400 tokens de entrada con imágenes y 1.670 de salida);
   - Sol: 5,1 $ (2,0 c$ por caso);
   - juez: 0,23 $, más el labeler.
 

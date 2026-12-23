@@ -69,11 +69,11 @@ perder acierto en el conjunto donde Fable se ganó el puesto: casos con imágene
 | p95 | 40,3 s | 24,5 s |
 | Máximo | 52,9 s | 42,1 s |
 | Coste por caso | **5,8 c$** | 10,4 c$ |
-| Tokens de entrada por caso, con imágenes | ~2.150 | ~11.000 |
-| Tokens de salida por caso | ~1.030 | — |
+| Tokens de entrada por caso, con imágenes | ~2.150 | ~4.400 |
+| Tokens de salida por caso | ~1.030 | ~1.670 |
 
 - **Coste:** Astra sale un 44 % más barato por caso. Mismo precio por token, pero cuenta las
-  imágenes con muchos menos tokens que Fable. Con `low` apenas razona (1 token de
+  imágenes con la mitad de tokens que Fable y escribe menos. Con `low` apenas razona (1 token de
   razonamiento de media). En Data Zone UE sería un ~10 % más: ~6,4 c$.
 - **Tiempo:** Astra tarda unos 8 s más en la mediana y unos 16 s más en el p95. El análisis en
   profundidad va por WebSocket, así que no le afecta el corte de 45 s de SWA, pero el usuario
